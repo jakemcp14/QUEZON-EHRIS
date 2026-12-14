@@ -1,0 +1,33 @@
+
+						
+						
+						<li>
+							<a href="javascript:void(0)" class="dropdown-toggle" data-toggle="dropdown">
+								<div class="menu-icon"><span class="svg-icon menu-icon-span" data-icon="settings"></span></div>
+								<div class="menu-label">SETTINGS</div>
+							</a>
+							<ul class="dropdown-menu" role="menu">
+								
+								
+								<?php if (hasAccess('settings/index', $currentUser)): ?>
+								<li><a href="#/settings"><i class="fa fa-arrow-circle-right"></i> COOPERATIVE INFORMATION</a></li>
+								<?php endif ?>
+								<?php if (hasAccess('departments/index', $currentUser)): ?>
+								<li><a href="#/departments"><i class="fa fa-arrow-circle-right"></i> DEPARTMENTS</a></li>
+								<?php endif ?>
+								<?php if (hasAccess('income-factors/index', $currentUser)): ?>
+								<li><a href="#/income-factors"><i class="fa fa-arrow-circle-right"></i> INCOME FACTORS</a></li>
+								<?php endif ?>
+								<?php if (hasAccess('member-categories/index', $currentUser)): ?>
+								<li><a href="#/member-categories"><i class="fa fa-arrow-circle-right"></i> MEMBER CATEGORY TYPES</a></li>
+								<?php endif ?>
+								<?php if (hasAccess('permissions/index', $currentUser)): ?>
+								<li><a href="#/permissions"><i class="fa fa-arrow-circle-right"></i> PERMISSION MANAGEMENT </a></li>
+								<?php endif ?>
+								<?php if (hasAccess('user-logs/index', $currentUser)): ?>
+								<li><a href="#/user-logs"><i class="fa fa-arrow-circle-right"></i> USER LOGS</a></li>
+								<?php endif ?>
+								<?php if (hasAccess('users/index', $currentUser)): ?>
+								<li><a href="#/users"><i class="fa fa-arrow-circle-right"></i> USER MANAGEMENT</a></li>
+								<?php endif ?>
+						</li>

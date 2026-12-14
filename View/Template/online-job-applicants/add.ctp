@@ -1,0 +1,607 @@
+<?php if (hasAccess('online job application/add', $currentUser)): ?>
+<div class="panel panel-primary">
+  <div class="panel-heading"><i class="fa fa-dot-circle-o"></i> ADD ONLINE JOB APPLICANTS </div>
+  <div class="panel-body">
+    <div class="col-md-12">
+      <form id="form">
+        <div class="row">
+          <div class="clearfix"></div>
+          <div class="col-md-12">
+            <div class="form-group">
+              <label> REFERENCE <i class="required">*</i></label>
+              <input type="text" class="form-control" ng-model="data.OnlineJobApplicant.reference" disabled="" data-validation-engine="validate[required]">
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label> FIRST NAME <i class="required">*</i></label>
+              <input type="text" class="form-control" ng-model="data.OnlineJobApplicant.first_name" autocomplete="off" data-validation-engine="validate[required]">
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label> MIDDLE NAME </label>
+              <input type="text"  class="form-control" ng-model="data.OnlineJobApplicant.middle_name" autocomplete="off">
+            </div>
+          </div>  
+          <div class="col-md-4">
+            <div class="form-group">
+              <label> LAST NAME <i class="required">*</i></label>
+              <input type="text"  class="form-control" ng-model="data.OnlineJobApplicant.last_name" autocomplete="off" data-validation-engine="validate[required]">
+            </div>
+          </div> 
+          <div class="col-md-4">
+            <div class="form-group">
+              <label> CONTACT # <i class="required">*</i></label>
+              <input type="text" autocomplete="off" class="form-control" ng-model="data.OnlineJobApplicant.contact_number" autocomplete="off" data-validation-engine="validate[required]">
+            </div>
+          </div> 
+          <div class="col-md-4">
+            <div class="form-group">
+              <label> EMAIL <i class="required">*</i></label>
+              <input type="text" autocomplete="off" class="form-control" ng-model="data.OnlineJobApplicant.email" autocomplete="off" data-validation-engine="validate[required]">
+            </div>
+          </div> 
+          <div class="col-md-4">
+            <div class="form-group">
+              <label> DATE OF BIRTH <i class="required">*</i></label>
+              <input type="text" autocomplete="off" class="form-control datepicker" ng-model="data.OnlineJobApplicant.birthdate" autocomplete="off" data-validation-engine="validate[required]">
+            </div>
+          </div> 
+          <div class="col-md-4">
+            <div class="form-group">
+              <label> POSITION TITLE <i class="required">*</i></label>
+              <select class="form-control" ng-model="data.OnlineJobApplicant.position_id" ng-options="opt.id as opt.value for opt in post_title" ng-change="getPosition(data.OnlineJobApplicant.position_id)" data-validation-engine="validate[required]">
+              <option value=""></option>
+              </select>
+            </div>
+          </div>
+          <div class="col-md-8">
+            <div class="form-group">
+              <label> ADDRESS <i class="required">*</i></label>
+              <input type="text" autocomplete="off" class="form-control" ng-model="data.OnlineJobApplicant.address" autocomplete="off" data-validation-engine="validate[required]">
+            </div>
+          </div>  
+          <div class="col-md-12">        
+            <div class="panel-group" id="accordion3">
+              <div class="panel panel-default">
+                <div class="panel-heading"  style="cursor: pointer" data-toggle="collapse" data-parent="#accordion3" data-target="#educational_background">
+                  <h4 class="panel-title">
+                    EDUCATIONAL BACKGROUND
+                  </h4>
+                </div>
+                <div id="educational_background" class="panel-collapse collapse">
+                  <div class="panel-body">
+                    <div class="col-md-12" style="width:100%; height:100%; overflow-y:auto;">
+                      <table class="table table-bordered text-center">
+                        <tr>
+                          <td rowspan="2" class="text-center"> LEVEL </td>
+                          <td rowspan="2" class="text-center"> NAME OF SCHOOL<br>(Write in full) </td>
+                          <td rowspan="2" class="text-center"> BASIC EDUCATION/DEGREE/COURSE<br>(Write in full) </td>
+                          <td colspan="2" class="text-center"> PERIOD OF ATTENDANCE </td>
+                          <td rowspan="2" class="text-center"> HIGHEST GRADE/<br>UNITS EARNED<br>(if not graduated)</td>
+                          <td rowspan="2" class="text-center"> YEAR<br>GRADUATED </td>
+                          <td rowspan="2" class="text-center"> SCHOLARSHIP/<br>ACADEMIC HONORS<br> RECEIVED </td>
+                        </tr>
+                        <tr>
+                          <td class="w100px">From</td>
+                          <td class="w100px">To</td>
+                        </tr>
+                        <tr>
+                          <td class="text-left">ELEMENTARY</td>
+                          <td>
+                            <div class="form-group">
+                              <input type="text" class="form-control" ng-model="data.OnlineJobApplicantPds.elems[0]">
+                            </div>
+                          </td>
+                          <td>
+                            <div class="form-group">
+                              <input type="text" class="form-control" ng-model="data.OnlineJobApplicantPds.elems[1]">
+                            </div>
+                          </td>
+                          <td>
+                            <div class="form-group">
+                              <input type="text" class="form-control" ng-model="data.OnlineJobApplicantPds.elems[2]">
+                            </div>
+                          </td>
+                          <td>
+                            <div class="form-group">
+                              <input type="text" class="form-control" ng-model="data.OnlineJobApplicantPds.elems[3]">
+                            </div>
+                          </td>
+                          <td>
+                            <div class="form-group">
+                              <input type="text" class="form-control" ng-model="data.OnlineJobApplicantPds.elems[4]">
+                            </div>
+                          </td>
+                          <td>
+                            <div class="form-group">
+                              <input type="text" class="form-control" ng-model="data.OnlineJobApplicantPds.elems[5]">
+                            </div>
+                          </td>
+                          <td>
+                            <div class="form-group">
+                              <input type="text" class="form-control" ng-model="data.OnlineJobApplicantPds.elems[6]">
+                            </div>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="text-left">SECONDARY</td>
+                          <td>
+                            <div class="form-group">
+                              <input type="text" class="form-control" ng-model="data.OnlineJobApplicantPds.sec[0]">
+                            </div>
+                          </td>
+                          <td>
+                            <div class="form-group">
+                              <input type="text" class="form-control" ng-model="data.OnlineJobApplicantPds.sec[1]">
+                            </div>
+                          </td>
+                          <td>
+                            <div class="form-group">
+                              <input type="text" class="form-control" ng-model="data.OnlineJobApplicantPds.sec[2]">
+                            </div>
+                          </td>
+                          <td>
+                            <div class="form-group">
+                              <input type="text" class="form-control" ng-model="data.OnlineJobApplicantPds.sec[3]">
+                            </div>
+                          </td>
+                          <td>
+                            <div class="form-group">
+                              <input type="text" class="form-control" ng-model="data.OnlineJobApplicantPds.sec[4]">
+                            </div>
+                          </td>
+                          <td>
+                            <div class="form-group">
+                              <input type="text" class="form-control" ng-model="data.OnlineJobApplicantPds.sec[5]">
+                            </div>
+                          </td>
+                          <td>
+                            <div class="form-group">
+                              <input type="text" class="form-control" ng-model="data.OnlineJobApplicantPds.sec[6]">
+                            </div>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="text-left">VOCATIONAL/TRADE COURSE</td>
+                          <td>
+                            <div class="form-group">
+                              <input type="text" class="form-control" ng-model="data.OnlineJobApplicantPds.voc[0]">
+                            </div>
+                          </td>
+                          <td>
+                            <div class="form-group">
+                              <input type="text" class="form-control" ng-model="data.OnlineJobApplicantPds.voc[1]">
+                            </div>
+                          </td>
+                          <td>
+                            <div class="form-group">
+                              <input type="text" class="form-control" ng-model="data.OnlineJobApplicantPds.voc[2]">
+                            </div>
+                          </td>
+                          <td>
+                            <div class="form-group">
+                              <input type="text" class="form-control" ng-model="data.OnlineJobApplicantPds.voc[3]">
+                            </div>
+                          </td>
+                          <td>
+                            <div class="form-group">
+                              <input type="text" class="form-control" ng-model="data.OnlineJobApplicantPds.voc[4]">
+                            </div>
+                          </td>
+                          <td>
+                            <div class="form-group">
+                              <input type="text" class="form-control" ng-model="data.OnlineJobApplicantPds.voc[5]">
+                            </div>
+                          </td>
+                          <td>
+                            <div class="form-group">
+                              <input type="text" class="form-control" ng-model="data.OnlineJobApplicantPds.voc[6]">
+                            </div>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="text-left">COLLEGE</td>
+                          <td>
+                            <div class="form-group">
+                              <input type="text" class="form-control" ng-model=" data.OnlineJobApplicantPds.col[0]">
+                            </div>
+                          </td>
+                          <td>
+                            <div class="form-group">
+                              <input type="text" class="form-control" ng-model="data.OnlineJobApplicantPds.col[1]">
+                            </div>
+                          </td>
+                          <td>
+                            <div class="form-group">
+                              <input type="text" class="form-control" ng-model="data.OnlineJobApplicantPds.col[2]">
+                            </div>
+                          </td>
+                          <td>
+                            <div class="form-group">
+                              <input type="text" class="form-control" ng-model="data.OnlineJobApplicantPds.col[3]">
+                            </div>
+                          </td>
+                          <td>
+                            <div class="form-group">
+                              <input type="text" class="form-control" ng-model="data.OnlineJobApplicantPds.col[4]">
+                            </div>
+                          </td>
+                          <td>
+                            <div class="form-group">
+                              <input type="text" class="form-control" ng-model="data.OnlineJobApplicantPds.col[5]">
+                            </div>
+                          </td>
+                          <td>
+                            <div class="form-group">
+                              <input type="text" class="form-control" ng-model="data.OnlineJobApplicantPds.col[6]">
+                            </div>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="text-left">GRADUATE STUDIES</td>
+                          <td>
+                            <div class="form-group">
+                              <input type="text" class="form-control" ng-model="data.OnlineJobApplicantPds.grad[0]">
+                            </div>
+                          </td>
+                          <td>
+                            <div class="form-group">
+                              <input type="text" class="form-control" ng-model="data.OnlineJobApplicantPds.grad[1]">
+                            </div>
+                          </td>
+                          <td>
+                            <div class="form-group">
+                              <input type="text" class="form-control" ng-model="data.OnlineJobApplicantPds.grad[2]">
+                            </div>
+                          </td>
+                          <td>
+                            <div class="form-group">
+                              <input type="text" class="form-control" ng-model="data.OnlineJobApplicantPds.grad[3]">
+                            </div>
+                          </td>
+                          <td>
+                            <div class="form-group">
+                              <input type="text" class="form-control" ng-model="data.OnlineJobApplicantPds.grad[4]">
+                            </div>
+                          </td>
+                          <td>
+                            <div class="form-group">
+                              <input type="text" class="form-control" ng-model="data.OnlineJobApplicantPds.grad[5]">
+                            </div>
+                          </td>
+                          <td>
+                            <div class="form-group">
+                              <input type="text" class="form-control" ng-model="data.OnlineJobApplicantPds.grad[6]">
+                            </div>
+                          </td>
+                        </tr>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-12">        
+            <div class="panel-group" id="accordion5">
+              <div class="panel panel-default">
+                <div class="panel-heading"  style="cursor: pointer" data-toggle="collapse" data-parent="#accordion5" data-target="#work">
+                  <h4 class="panel-title">
+                    WORK EXPERIENCE<br>(Include private employment.  Start from your recent work) Description of duties should be indicated in the attached Work Experience sheet.
+                  </h4>
+                </div>
+                <div id="work" class="panel-collapse collapse">
+                  <div class="panel-body">
+                    <div class="col-md-6" style="margin-bottom: 5px">
+                      <button type="button" class="btn btn-sm btn-primary" ng-click="addWork()"> ADD EMPLOYER</button>
+                    </div>
+                    <div class="col-md-12" style="width:100%; height:100%; overflow-y:auto;">
+                      <table class="table table-bordered table-striped table-hover">
+                        <thead>
+                          <tr class="bg-info">
+                            <th style="width: 15px;" rowspan="2">#</th>
+                            <th class="text-center" colspan="2"> INCLUSIVE DATES<br>(mm/dd/yyyy) </th>
+                            <th class="text-center" rowspan="2"> POSITION TITLE<br>(Write in full/Do not abbreviate) </th>
+                            <th class="text-center" rowspan="2"> DEPARTMENT / AGENCY / OFFICE / COMPANY </th>
+                            <th class="text-center" rowspan="2"> MONTHLY SALARY </th>
+                            <th class="text-center" rowspan="2"> SALARY/ JOB/<br>PAY GRADE (if<br>applicable)&<br>STEP  (Format<br>"00-0")/<br>INCREMENT </th>
+                            <th class="text-center" rowspan="2"> STATUS OF<br>APPOINTMENT </th>
+                            <th class="text-center" rowspan="2"> GOV'T<br>SERVICE<br>(Y/ N)</th>
+                            <th style="width: 100px" rowspan="2"></th>
+                          </tr>
+                          <tr class="bg-info">
+                            <th class="text-center">From</th>
+                            <th class="text-center">To</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr ng-repeat="sub in data.OnlineJobApplicantEmployer">
+                            <td style="width: 15px;"> {{ $index + 1 }} </td>
+                            <td class="text-center">{{ sub.start_date }}</td>
+                            <td class="text-center">{{ sub.end_date }}</td>
+                            <td class="text-left uppercase">{{ sub.name }}</td>
+                            <td class="text-left uppercase">{{ sub.department }}</td>
+                            <td class="text-right"> {{ sub.salary | number : 2 }} </td>
+                            <td class="text-left uppercase">{{ sub.grade }}</td>
+                            <td class="text-left uppercase">{{ sub.description }}</td>
+                            <td class="text-center">{{ sub.service }}</td>
+                             <td class="w90px text-center">
+                              <div class="btn-group btn-group-xs"></div>
+                              <a href="javascript:void(0)" class="btn btn-xs btn-success" ng-click="editWork($index, sub)"><i class="fa fa-edit"></i></a>
+                              <a href="javascript:void(0)" class="btn btn-xs btn-danger" ng-click="removeWork($index)"><i class="fa fa-trash"></i></a>
+                            </td>
+                          </tr>
+                          <tr ng-if="data.OnlineJobApplicantEmployer == ''">
+                            <td class="text-center" colspan="10">No data available.</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-12">        
+            <div class="panel-group" id="accordion6">
+              <div class="panel panel-default">
+                <div class="panel-heading"  style="cursor: pointer" data-toggle="collapse" data-parent="#accordion6" data-target="#file">
+                  <h4 class="panel-title">
+                    ATTACH FILE
+                  </h4>
+                </div>
+                <div id="file" class="panel-collapse collapse">
+                  <div class="panel-body">
+                    <div class="col-md-12" style="width:100%; height:100%; overflow-y:auto;">
+                      <ul class="list-group">
+                        <div class="col-md-3">
+                        <span class="btn btn-primary btn-block btn-sm btn-file">
+                          UPLOAD FILE
+                          <input ng-file-model="files" id="onlineImage" multiple="multiple" name="picture" class="form-control" type="file">
+                        </span>
+                        </div>
+                      </ul>
+                      <div class="clearfix"></div>
+                      <div id="upload_prev"></div> 
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          </div>
+          <div class="clearfix"></div><hr>
+          <div class="col-md-6">
+            <div class="form-group">
+              <label> DATE ADDED <i class="required">*</i></label>
+              <input type="text" class="form-control datepicker" ng-model="data.OnlineJobApplicant.date" data-validation-engine="validate[required]">
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group">
+              <label> REMARKS <i class="required">*</i></label>
+              <textarea type="text" class="form-control" ng-model="data.OnlineJobApplicant.remarks" data-validation-engine="validate[required]"></textarea>
+            </div>
+          </div>
+          <div class="clearfix"></div><hr>
+        </div>  
+      </form>
+      <div class="row">
+        <div class="col-md-2 pull-right">
+          <button class="btn btn-primary btn-sm btn-block" ng-click="saveImages(files);save()">SAVE</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<?php endif ?> 
+<div class="modal fade" id="add-work-modal" data-backdrop="static" data-keyboard="false">
+  <div class="modal-dialog">
+    <div class="modal-content ">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+        <h4 class="modal-title uppercase"> ADD EMPLOYER </h4>
+      </div>
+      <div class="modal-body">
+        <form id="work_form">  
+          <div class="col-md-6">
+            <div class="form-group">
+              <label> FROM <i class="required">*</i></label>
+              <input type="text" class="form-control datepicker" autocomplete="off" ng-model="work.start_date" data-validation-engine="validate[required]">
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group">
+              <label> TO <i class="required">*</i></label>
+              <input type="text" class="form-control datepicker" autocomplete="off" ng-model="work.end_date" data-validation-engine="validate[required]">
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="form-group">
+              <label> POSITION TITLE <i class="required">*</i></label>
+              <input type="text" class="form-control" autocomplete="off" ng-model="work.name" data-validation-engine="validate[required]">
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="form-group">
+              <label> DEPARTMENT / AGENCY / OFFICE / COMPANY <i class="required">*</i></label>
+              <input type="text" class="form-control" autocomplete="off" ng-model="work.department" data-validation-engine="validate[required]">
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="form-group">
+              <label> MONTHLY SALARY <i class="required">*</i></label>
+              <input type="text" class="form-control" autocomplete="off" decimal ng-model="work.salary" data-validation-engine="validate[required]">
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="form-group">
+              <label> PAY GRADE <i class="required">*</i></label>
+              <input type="text" class="form-control" autocomplete="off" ng-model="work.grade" data-validation-engine="validate[required]">
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="form-group">
+              <label> STATUS OF APPOINTMENT <i class="required">*</i></label>
+              <input type="text" class="form-control" autocomplete="off" ng-model="work.description" data-validation-engine="validate[required]">
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="form-group">
+              <label> GOV'T SERVICE <i class="required">*</i></label>
+              <input type="text" class="form-control" autocomplete="off" ng-model="work.service" data-validation-engine="validate[required]">
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <div class="btn-group btn-group-sm pull-right btn-min">
+          <button type="button" class="btn btn-danger btn-sm btn-min" data-dismiss="modal"><i class="fa fa-close"></i> CLOSE </button>
+          <button type="button" class="btn btn-primary btn-sm btn-min" ng-click="saveWork(work)"><i class="fa fa-save"></i> SAVE </button>
+        </div> 
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="edit-work-modal" data-backdrop="static" data-keyboard="false">
+  <div class="modal-dialog">
+    <div class="modal-content ">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+        <h4 class="modal-title uppercase"> UPDATE EMPLOYER </h4>
+      </div>
+      <div class="modal-body">
+        <form id="work_form">  
+          <div class="col-md-6">
+            <div class="form-group">
+              <label> FROM <i class="required">*</i></label>
+              <input type="text" class="form-control datepicker" autocomplete="off" ng-model="work.start_date" data-validation-engine="validate[required]">
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group">
+              <label> TO <i class="required">*</i></label>
+              <input type="text" class="form-control datepicker" autocomplete="off" ng-model="work.end_date" data-validation-engine="validate[required]">
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="form-group">
+              <label> POSITION TITLE <i class="required">*</i></label>
+              <input type="text" class="form-control" autocomplete="off" ng-model="work.name" data-validation-engine="validate[required]">
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="form-group">
+              <label> DEPARTMENT / AGENCY / OFFICE / COMPANY <i class="required">*</i></label>
+              <input type="text" class="form-control" autocomplete="off" ng-model="work.department" data-validation-engine="validate[required]">
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="form-group">
+              <label> MONTHLY SALARY <i class="required">*</i></label>
+              <input type="text" class="form-control" autocomplete="off" decimal ng-model="work.salary" data-validation-engine="validate[required]">
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="form-group">
+              <label> PAY GRADE <i class="required">*</i></label>
+              <input type="text" class="form-control" autocomplete="off" ng-model="work.grade" data-validation-engine="validate[required]">
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="form-group">
+              <label> STATUS OF APPOINTMENT <i class="required">*</i></label>
+              <input type="text" class="form-control" autocomplete="off" ng-model="work.description" data-validation-engine="validate[required]">
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="form-group">
+              <label> GOV'T SERVICE <i class="required">*</i></label>
+              <input type="text" class="form-control" autocomplete="off" ng-model="work.service" data-validation-engine="validate[required]">
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <div class="btn-group btn-group-sm pull-right btn-min">
+          <button type="button" class="btn btn-danger btn-sm btn-min" data-dismiss="modal"><i class="fa fa-close"></i> CLOSE </button>
+          <button type="button" class="btn btn-primary btn-sm btn-min" ng-click="updateWork(work)"><i class="fa fa-save"></i> SAVE </button>
+        </div> 
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+
+ .fileUpload {
+  position: relative;
+    overflow: hidden;
+    margin: 10px 3px;
+  }
+  .fileUpload input.upload {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 0;
+    padding: 0;
+    font-size: 20px;
+    cursor: pointer;
+    opacity: 0;
+    background-color:#fff;
+    filter: alpha(opacity=0);
+  }
+
+  .filenameupload {
+    width:50%;  
+  }
+
+  #upload_prev {
+    font-size: 
+    width: 50%;
+    padding:0.5em 1em 1.5em 1em;
+  }
+
+  #upload_prev span {
+    display: flex;
+    padding: 0 5px;
+    font-size:14px;
+  }
+
+  p.close {
+    cursor: pointer;
+  }
+
+</style>
+
+<script>
+  $(document).on('click','#close',function(){
+    $(this).parents('span').remove();
+
+  })
+
+  document.getElementById('onlineImage').onchange = uploadOnChange;
+
+  function uploadOnChange() {
+
+    var filename = this.value;
+
+    var lastIndex = filename.lastIndexOf("\\");
+
+    if (lastIndex >= 0) {
+
+      filename = filename.substring(lastIndex + 1);
+
+    }
+
+    var files = $('#onlineImage')[0].files;
+
+    for (var i = 0; i < files.length; i++) {
+
+      $("#upload_prev").append('<span><u>'+'<div class="filenameupload">'+files[i].name+'</u></div>'+'<p id = "close" class="btn btn-danger xbutton fa fa-times" style "background-color :red !important"></p></span>');
+    
+    }
+  }
+  
+</script>

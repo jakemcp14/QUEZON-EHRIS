@@ -1,0 +1,250 @@
+<?php if (hasAccess('outsource/add', $currentUser)): ?>
+<div class="panel panel-primary">
+  <div class="panel-heading"><i class="fa fa-dot-circle-o"></i> ADD OUTSOURCE </div>
+  <div class="panel-body">
+    <div class="col-md-12">
+      <form id="form">
+        <div class="row">
+          <div class="col-md-6">
+            <div class="form-group">
+              <label> SEARCH EMPLOYEE </label><label style="font-size:10px;color:gray;" class="pull-right">Press Enter to search</label>
+              <input type="text" class="form-control search uppercase" placeholder="TYPE EMPLOYEE HERE" ng-model="searchTxt" ng-enter="searchEmployee({ search: searchTxt })">
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group">
+              <label> EMPLOYEE <i class="required">*</i></label>
+              <table class="table table-bordered">
+                <tr>
+                  <td style="{{ data.Outsource.employee_name == undefined ? 'padding:15px':'padding:5px !important'}}" class="uppercase">{{ data.Outsource.employee_name }}</td>
+                  <td style="{{ data.Outsource.employee_name == undefined ? 'padding:15px':'padding:5px !important'}}" class="w30px" ng-hide="data.Outsource.employee_name == undefined">
+                    <button class="btn btn-xs btn-sm  btn-danger" ng-click="data.Outsource.employee_name = null; data.Outsource.employee_id = null;" ng-init="data.Outsource.employee_id = null"><i class="fa fa-times"></i></button>
+                  </td>
+                </tr>  
+              </table>  
+            </div>
+          </div>
+          <div class="clearfix"></div><hr>
+          <div class="col-md-6">
+            <div class="form-group">
+              <label> POSITION <i class="required">*</i></label>
+              <select  class="form-control" ng-model="data.Outsource.position_id" ng-options="opt.id as opt.value for opt in positions" ng-change="getPosition(data.Outsource.position_id);getSalary();" data-validation-engine="validate[required]">
+                <option value=""></option>
+              </select>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group">
+              <label> OFFICE ASSIGNMENT <i class="required">*</i></label>
+              <select  class="form-control" ng-model="data.Outsource.office_id" ng-options="opt.id as opt.value for opt in offices" ng-change="getOffice(data.Outsource.office_id)" data-validation-engine="validate[required]">
+                <option value=""></option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="col-md-6">
+            <div class="form-group">
+              <label> PERIOD FROM <i class="required">*</i></label>
+              <input type="text" autocomplete="off" class="form-control datepicker" ng-model="data.Outsource.date_from" data-validation-engine="validate[required]">
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group">
+              <label> PERIOD TO <i class="required">*</i></label>
+              <input type="text" autocomplete="off" class="form-control datepicker" ng-model="data.Outsource.date_to" data-validation-engine="validate[required]">
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label>MONTHLY WAGE<i class="required">*</i></label>
+              <input type="text" autocomplete="off" class="form-control" decimal ng-model="data.Outsource.daily_wage" data-validation-engine="validate[required]">
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label>FUNDING / CHARGES<i class="required">*</i></label>
+              <input type="text" autocomplete="off" class="form-control" decimal ng-model="data.Outsource.funding_charges" data-validation-engine="validate[required]">
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label> DATE OF ORIGINAL APPOINTMENT <i class="required">*</i></label>
+              <input type="text" autocomplete="off" class="form-control datepicker" ng-model="data.Outsource.date_appointment" data-validation-engine="validate[required]">
+            </div>
+          </div>
+          <div class="clearfix"></div><hr>
+          <div class="col-md-12">
+            <ul class="list-group">
+              <div class="col-md-3">
+                <span class="btn btn-primary btn-block btn-sm btn-file">
+                  UPLOAD FILE
+                  <input ng-file-model="files" id="outsourceImage" multiple="multiple" name="picture" class="form-control" type="file">
+                </span>
+              </div>
+            </ul>
+          <div class="clearfix"></div>
+          <div id="upload_prev"></div> 
+        </div>
+        <div class="clearfix"></div><hr>
+        </div>  
+      </form>
+      <div class="row">
+        <div class="col-md-2 pull-right">
+          <button class="btn btn-primary btn-sm btn-block" ng-click="saveImages(files);save()">SAVE</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<?php endif ?> 
+<script>
+$('#form').validationEngine('attach');
+</script>
+
+<div class="modal fade" id="searched-employee-modal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header primary">
+        <button aria-hidden="true" data-dismiss="modal" class="close" type="button">×</button>
+        <h4 class="modal-title"><i class="fa fa-search"></i> SEARCH RESULT - (keyword: {{ searchTxt }})</i></h4>
+      </div>
+
+      <div class="modal-body">
+        <div class="row">
+          <div class="col-md-12">
+            <table class="table table-bordered vcenter table-striped table-condensed">
+              <thead>
+                <tr>
+                  <th class="w30px">#</th>
+                  <th class="text-center">ID NUMBER</th>
+                  <th class="text-center">NAME</th>
+                  <th class="text-center w100px">TYPE</th>
+                  <th class="w30px"></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr ng-repeat="employee in employees">
+                  <td>{{ (paginator.page - 1) * paginator.limit + $index + 1 }}</td>
+                  <td class="uppercase text-center">{{ employee.code }}</td>
+                  <td class="uppercase text-center">{{ employee.name }}</td>
+                  <td class="uppercase text-center">{{ employee.type }}
+                  </td>
+                  <td>
+                    <input icheck type="radio" ng-init="employee.selected = false" ng-model="employee.selected" name="iCheck" ng-selected="employee.selected = true" ng-change="selected(employee)">
+                  </td>
+                </tr>
+              </tbody>
+              <tfoot ng-show="paginator.pageCount > 0">
+                <tr>
+                  <td colspan="5" class="text-center">
+                    <ul class="pagination">
+                      <li class="pagination-page">
+                        <a href="javascript:void(0)" ng-click="searchEmployee({ page: 1 ,search: searchTxt})">&laquo;&laquo;</a>
+                      </li>
+                      <li class="prevPage {{ !paginator.prevPage? 'disabled':'' }}">
+                        <a href="javascript:void(0)" ng-click="searchEmployee({ page: paginator.page - 1, search: searchTxt })">&laquo;</a>
+                      </li>
+                      <li ng-repeat="page in pages" class="pagination-page {{ paginator.page == page.number ? 'active':''}}" >
+                        <a href="javascript:void(0)" class="text-center" ng-click="searchEmployee({ page: page.number, search: searchTxt })">{{ page.number }}</a>
+                      </li>
+                      <li class="nextPage {{ !paginator.nextPage? 'disabled':'' }}">
+                        <a href="javascript:void(0)" ng-click="searchEmployee({ page: paginator.page + 1, search: searchTxt })">&raquo;</a>
+                      </li>
+                      <li class="pagination-page">
+                        <a href="javascript:void(0)" ng-click="searchEmployee({ page: paginator.pageCount, search: searchTxt })">&raquo;&raquo;</a>
+                      </li>
+                    </ul>
+                    <div class="clearfix"></div>
+                    <sup class="text-primary text-center">Page {{ paginator.page }} out of {{ paginator.pageCount }}</sup>
+                
+                  </td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>  
+      </div> 
+
+      <div class="modal-footer">
+        <div class="btn-group btn-group-sm pull-right btn-min">
+          <button type="button" class="btn btn-danger btn-sm btn-min" data-dismiss="modal"><i class="fa fa-close"></i> CLOSE</button>
+          <button type="button" class="btn btn-primary btn-sm btn-min" ng-click="employeeData(employee.id)" data-dismiss="modal"><i class="fa fa-check"></i> OK</button>
+        </div> 
+        
+      </div>
+    </div>  
+  </div><!-- /.modal-content -->
+</div>
+
+<style>
+
+ .fileUpload {
+  position: relative;
+    overflow: hidden;
+    margin: 10px 3px;
+  }
+  .fileUpload input.upload {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 0;
+    padding: 0;
+    font-size: 20px;
+    cursor: pointer;
+    opacity: 0;
+    background-color:#fff;
+    filter: alpha(opacity=0);
+  }
+
+  .filenameupload {
+    width:50%;  
+  }
+
+  #upload_prev {
+    font-size: 
+    width: 50%;
+    padding:0.5em 1em 1.5em 1em;
+  }
+
+  #upload_prev span {
+    display: flex;
+    padding: 0 5px;
+    font-size:14px;
+  }
+
+  p.close {
+    cursor: pointer;
+  }
+
+</style>
+
+<script>
+  $(document).on('click','#close',function(){
+    $(this).parents('span').remove();
+
+  })
+
+  document.getElementById('outsourceImage').onchange = uploadOnChange;
+
+  function uploadOnChange() {
+
+    var filename = this.value;
+
+    var lastIndex = filename.lastIndexOf("\\");
+
+    if (lastIndex >= 0) {
+
+      filename = filename.substring(lastIndex + 1);
+
+    }
+
+    var files = $('#outsourceImage')[0].files;
+
+    for (var i = 0; i < files.length; i++) {
+
+      $("#upload_prev").append('<span><u>'+'<div class="filenameupload">'+files[i].name+'</u></div>'+'<p id = "close" class="btn btn-danger xbutton fa fa-times" style "background-color :red !important"></p></span>');
+    
+    }
+  }
+  
+</script>

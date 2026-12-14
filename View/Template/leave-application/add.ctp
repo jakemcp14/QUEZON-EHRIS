@@ -1,0 +1,619 @@
+<style>
+  .cs-form-header {
+    background: #f5f5f5;
+    border: 1px solid #000;
+    padding: 10px;
+    margin-bottom: 20px;
+  }
+
+  .cs-form-title {
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    margin: 10px 0;
+  }
+
+  .cs-section-title {
+    background: #e8e8e8;
+    border: 1px solid #000;
+    padding: 5px 10px;
+    font-weight: bold;
+    margin-top: 15px;
+  }
+
+  .cs-form-row {
+    border: 1px solid #000;
+    border-top: none;
+    padding: 8px;
+  }
+
+  .cs-form-row:first-of-type {
+    border-top: 1px solid #000;
+  }
+
+  .cs-label {
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 3px;
+  }
+
+  .cs-checkbox-group {
+    display: inline-block;
+    margin-right: 15px;
+  }
+
+  .cs-checkbox-label {
+    margin-left: 5px;
+    font-weight: normal;
+  }
+
+  .form-section {
+    border: 1px solid #000;
+    padding: 15px;
+    margin-bottom: 15px;
+  }
+
+  .inline-field {
+    display: inline-block;
+    margin-right: 20px;
+  }
+
+  .underline-input {
+    border: none;
+    border-bottom: 1px solid #000;
+    background: transparent;
+    width: 100%;
+  }
+
+  .two-column {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+</style>
+
+<div class="panel panel-primary">
+  <div class="panel-heading"><i class="fa fa-file-text-o"></i> APPLICATION FOR LEAVE (Civil Service Form No. 6 - Revised 2020)</div>
+  <div class="panel-body">
+    <div class="col-md-12">
+
+      <!-- HEADER SECTION -->
+      <div class="cs-form-header" style="position: relative;">
+        <div class="row align-items-center">
+          <div class="col-md-3 text-left">
+            <small>Civil Service Form No. 6</small><br>
+            <small>Revised 2020</small>
+          </div>
+          <div class="col-md-6 text-center">
+                <div class="cs-form-republic">Republic of the Philippines</div>
+                <div class="cs-form-province">Province of Palawan</div>
+                <div class="cs-form-municipality">MUNICIPALITY OF QUEZON</div>
+          </div>
+          <div class="col-md-3 text-right">
+            <small>ANNEX A</small><br>
+            <small>Stamp of Date of Receipt</small>
+          </div>
+        </div>
+            <img src="assets/img/quezonlogo.png" alt="Municipality Logo" class="cs-form-logo" style="position: absolute; left: 350px; top: 50%; transform: translateY(-50%); max-width: 190px; height: auto;">
+        <div class="cs-form-title" style="margin-top: 15px;">APPLICATION FOR LEAVE</div>
+      </div>
+
+
+      <form id="form">
+
+        <!-- 1. OFFICE/DEPARTMENT -->
+        <div class="cs-form-row">
+          <div class="row">
+            <div class="col-md-4">
+              <label class="cs-label">1. OFFICE/DEPARTMENT</label>
+              <input type="text" class="form-control" ng-model="data.LeaveApplication.office_department" data-validation-engine="validate[required]">
+            </div>
+            <div class="col-md-8">
+              <!-- Spacer for layout -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. NAME -->
+        <div class="cs-form-row">
+          <label class="cs-label">2. NAME <i class="required">*</i></label>
+
+          <!-- Employee Search -->
+          <!-- <div class="row" style="margin-bottom: 10px;">
+            <div class="col-md-6">
+              <label style="font-size:10px;color:gray;">Search Employee - Press Enter to search</label>
+              <input type="text" class="form-control search uppercase" placeholder="TYPE EMPLOYEE HERE" ng-model="searchTxt" ng-enter="searchEmployee({ search: searchTxt })">
+            </div>
+            <div class="col-md-6">
+              <label style="font-size:10px;">Selected Employee</label>
+              <table class="table table-bordered" style="margin-bottom: 0;">
+                <tr>
+                  <td style="{{ data.LeaveApplication.employee_name == undefined ? 'padding:15px':'padding:5px !important'}}" class="uppercase">{{ data.LeaveApplication.employee_name }}</td>
+                  <td style="{{ data.LeaveApplication.employee_name == undefined ? 'padding:15px':'padding:5px !important'}}" class="w30px" ng-hide="data.LeaveApplication.employee_name == undefined">
+                    <button class="btn btn-xs btn-sm btn-danger" ng-click="data.LeaveApplication.employee_name = null; data.LeaveApplication.employee_id = null; data.LeaveApplication.last_name = null; data.LeaveApplication.first_name = null; data.LeaveApplication.middle_name = null; data.LeaveApplication.position = null; data.LeaveApplication.emp_num = null;"><i class="fa fa-times"></i></button>
+                  </td>
+                </tr>  
+              </table>  
+            </div>
+          </div> -->
+
+          <div class="row">
+            <div class="col-md-4">
+              <label style="font-size: 10px;">Last</label>
+              <input type="text" class="form-control uppercase" ng-model="data.LeaveApplication.last_name" placeholder="Last Name" data-validation-engine="validate[required]" readonly="">
+            </div>
+            <div class="col-md-4">
+              <label style="font-size: 10px;">First</label>
+              <input type="text" class="form-control uppercase" ng-model="data.LeaveApplication.first_name" placeholder="First Name" data-validation-engine="validate[required]" readonly="">
+            </div>
+            <div class="col-md-4">
+              <label style="font-size: 10px;">Middle</label>
+              <input type="text" class="form-control uppercase" ng-model="data.LeaveApplication.middle_name" placeholder="Middle Name" readonly="">
+            </div>
+          </div>
+
+          <!-- Employee Information Display -->
+          <div class="row" style="margin-top: 10px;">
+            <div class="col-md-12">
+              <table class="table table-bordered table-condensed">
+                <tbody>
+                  <tr>
+                    <th style="width: 20%">EMPLOYEE NUMBER</th>
+                    <td class="uppercase">{{ data.LeaveApplication.emp_num }}</td>
+                  </tr>
+                  <tr>
+                    <th>POSITION</th>
+                    <td class="uppercase">{{ data.LeaveApplication.position }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. DATE OF FILING -->
+        <div class="cs-form-row">
+          <div class="row">
+            <div class="col-md-4">
+              <label class="cs-label">3. DATE OF FILING <i class="required">*</i></label>
+              <input type="text" class="form-control datepicker" ng-model="data.LeaveApplication.date_filed" data-validation-engine="validate[required]">
+            </div>
+            <div class="col-md-4">
+              <label class="cs-label">4. POSITION <i class="required">*</i></label>
+              <input type="text" class="form-control uppercase" ng-model="data.LeaveApplication.position" data-validation-engine="validate[required]" readonly="">
+            </div>
+            <div class="col-md-4">
+              <label class="cs-label">5. SALARY</label>
+              <input type="text" class="form-control" ng-model="data.LeaveApplication.salary" readonly="">
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 6: DETAILS OF APPLICATION -->
+        <div class="cs-section-title">6. DETAILS OF APPLICATION</div>
+
+        <div class="cs-form-row">
+          <div class="row">
+            <!-- 6.A) TYPE OF LEAVE -->
+            <div class="col-md-6" style="border-right: 1px solid #000; min-height: 600px;">
+              <label class="cs-label">6.A TYPE OF LEAVE TO BE AVAILED OF <i class="required">*</i></label>
+
+              <!-- Dynamic Leave Types from Database -->
+              <div style="margin-top: 10px;">
+                <div ng-repeat="opt in type_of_leaves" style="margin-bottom: 5px;">
+                  <label class="cs-checkbox-group">
+                    <input icheck type="radio" name="leave_type" ng-model="data.LeaveApplication.reason_id" value="{{opt.id}}" ng-change="getType(data.LeaveApplication.reason_id)">
+                    <span class="cs-checkbox-label uppercase">{{ opt.value }}</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- REASON/DETAILS commented out and replaced by attachment upload -->
+              <div style="margin-top: 10px;" ng-show="(type_of_leaves | filter:{id: data.LeaveApplication.reason_id})[0] && ((type_of_leaves | filter:{id: data.LeaveApplication.reason_id})[0].value || '').toLowerCase().indexOf('sick') !== -1">
+                <label class="cs-label">ATTACHMENT / SUPPORTING DOCUMENT</label>
+                <div class="cs-value" style="background: #f9f9f9; border: 1px solid #ddd; padding: 10px; min-height: 60px;">
+                  <div ng-if="data.LeaveApplication.attachment">
+                    <a ng-href="<?php echo $this->request->webroot; ?>{{ data.LeaveApplication.attachment }}" target="_blank">Download attachment</a>
+                    <p class="help-block">Selected: {{ data.LeaveApplication.attachment }}</p>
+                  </div>
+                  <div ng-if="!data.LeaveApplication.attachment">No attachment selected.</div>
+
+                  <div style="margin-top:10px;">
+                    <input type="file" class="form-control" name="leave_attachment" onchange="angular.element(this).scope().fileChanged(this)" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 6.B) DETAILS OF LEAVE -->
+            <div class="col-md-6" style="min-height: 450px;">
+              <label class="cs-label">6.B) DETAILS OF LEAVE</label>
+
+              <!-- For Vacation/Special Privilege Leave -->
+              <div style="margin-top: 10px;">
+                <em>In case of Vacation/Special Privilege Leave:</em>
+                <div style="margin-left: 20px; margin-top: 5px;">
+                  <label class="cs-checkbox-group">
+                    <input icheck type="radio" name="vacation_location" ng-model="data.LeaveApplication.vacation_location" value="Within the Philippines">
+                    <span class="cs-checkbox-label">Within the Philippines</span>
+                  </label>
+                  <input type="text" class="form-control" ng-model="data.LeaveApplication.vacation_location_specify" placeholder="Specify location" style="margin-top: 5px;">
+
+                  <label class="cs-checkbox-group" style="margin-top: 5px;">
+                    <input icheck type="radio" name="vacation_location" ng-model="data.LeaveApplication.vacation_location" value="Abroad">
+                    <span class="cs-checkbox-label">Abroad (Specify):</span>
+                  </label>
+                  <input type="text" class="form-control" ng-model="data.LeaveApplication.vacation_abroad" placeholder="Specify country" style="margin-top: 5px;">
+                </div>
+              </div>
+
+              <!-- For Sick Leave -->
+              <div style="margin-top: 15px;">
+                <em>In case of Sick Leave:</em>
+                <div style="margin-left: 20px; margin-top: 5px;">
+                  <label class="cs-checkbox-group">
+                    <input icheck type="radio" name="sick_location" ng-model="data.LeaveApplication.sick_location" value="In Hospital">
+                    <span class="cs-checkbox-label">In Hospital (Specify Illness)</span>
+                  </label>
+                  <input type="text" class="form-control" ng-model="data.LeaveApplication.sick_hospital_illness" placeholder="Specify illness" style="margin-top: 5px;">
+
+                  <label class="cs-checkbox-group" style="margin-top: 5px;">
+                    <input icheck type="radio" name="sick_location" ng-model="data.LeaveApplication.sick_location" value="Out Patient">
+                    <span class="cs-checkbox-label">Out Patient (Specify Illness)</span>
+                  </label>
+                  <input type="text" class="form-control" ng-model="data.LeaveApplication.sick_outpatient_illness" placeholder="Specify illness" style="margin-top: 5px;">
+                </div>
+                <!-- Attachment (only show when selected leave type is Sick Leave) -->
+                <!-- <div style="margin-left:20px; margin-top:10px;" ng-show="(type_of_leaves | filter:{id: data.LeaveApplication.reason_id})[0] && ((type_of_leaves | filter:{id: data.LeaveApplication.reason_id})[0].value || '').toLowerCase().indexOf('sick') !== -1">
+                  <label class="cs-label">UPLOAD SUPPORTING FILE FOR SICK LEAVE (e.g., medical certificate)</label>
+                  <div class="form-group" style="margin-top:5px;">
+                    <input type="file" class="form-control" name="leave_attachment" onchange="angular.element(this).scope().fileChanged(this)" />
+                    <p class="help-block" ng-show="data.LeaveApplication.attachment">Selected: {{ data.LeaveApplication.attachment }}</p>
+                  </div>
+                </div> -->
+              </div>
+
+
+              <!-- For Special Leave Benefits for Women -->
+              <div style="margin-top: 15px;">
+                <em>In case of Special Leave Benefits for Women:</em>
+                <div style="margin-left: 20px; margin-top: 5px;">
+                  <input type="text" class="form-control" ng-model="data.LeaveApplication.women_special_illness" placeholder="Specify Illness">
+                </div>
+              </div>
+
+              <!-- For Study Leave -->
+              <div style="margin-top: 15px;">
+                <em>In case of Study Leave:</em>
+                <div style="margin-left: 20px; margin-top: 5px;">
+                  <label class="cs-checkbox-group">
+                    <input icheck type="checkbox" ng-model="data.LeaveApplication.study_masters">
+                    <span class="cs-checkbox-label">Completion of Master's Degree</span>
+                  </label>
+
+                  <label class="cs-checkbox-group" style="display: block;">
+                    <input icheck type="checkbox" ng-model="data.LeaveApplication.study_bar_board">
+                    <span class="cs-checkbox-label">BAR/Board Examination Review</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Other Purpose -->
+              <div style="margin-top: 15px;">
+                <em>Other purpose:</em>
+                <div style="margin-left: 20px; margin-top: 5px;">
+                  <label class="cs-checkbox-group">
+                    <input icheck type="checkbox" ng-model="data.LeaveApplication.other_monetization">
+                    <span class="cs-checkbox-label">Monetization of Leave Credits</span>
+                  </label>
+
+                  <label class="cs-checkbox-group" style="display: block;">
+                    <input icheck type="checkbox" ng-model="data.LeaveApplication.other_terminal">
+                    <span class="cs-checkbox-label">Terminal Leave</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6.C) NUMBER OF WORKING DAYS APPLIED FOR -->
+        <div class="cs-form-row">
+          <div class="row">
+            <div class="col-md-6" style="border-right: 1px solid #000;">
+              <label class="cs-label">6.C) NUMBER OF WORKING DAYS APPLIED FOR <i class="required">*</i></label>
+              <input type="number" class="form-control" ng-model="data.LeaveApplication.no_of_days" ng-change="computeDate()" placeholder="Enter number of days" data-validation-engine="validate[required]">
+
+              <div style="margin-top: 10px;">
+                <label class="cs-label">INCLUSIVE DATES</label>
+                <div class="row">
+                  <div class="col-md-6">
+                    <input type="text" class="form-control datepicker" ng-model="data.LeaveApplication.date_from" ng-change="computeDate()" placeholder="From" data-validation-engine="validate[required]">
+                  </div>
+                  <div class="col-md-6">
+                    <input type="text" class="form-control datepicker" ng-model="data.LeaveApplication.date_to" placeholder="To" data-validation-engine="validate[required]" disabled="">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 6.D) COMMUTATION -->
+            <div class="col-md-6">
+              <label class="cs-label">6.D) COMMUTATION</label>
+              <div style="margin-top: 10px;">
+                <label class="cs-checkbox-group">
+                  <input icheck type="radio" name="commutation" ng-model="data.LeaveApplication.commutation" value="Not Requested">
+                  <span class="cs-checkbox-label">Not Requested</span>
+                </label>
+
+                <label class="cs-checkbox-group" style="display: block; margin-top: 5px;">
+                  <input icheck type="radio" name="commutation" ng-model="data.LeaveApplication.commutation" value="Requested">
+                  <span class="cs-checkbox-label">Requested</span>
+                </label>
+              </div>
+
+              <div style="margin-top: 50px; text-align: center;">
+                <div style="border-top: 1px solid #000; display: inline-block; width: 70%; margin-top: 30px;">
+                  <small>(Signature of Applicant)</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 7: DETAILS OF ACTION ON APPLICATION
+        <div class="cs-section-title" ng-show="data.status == 4 || data.status == 3 || data.status == 2 || data.status == 1">7. DETAILS OF ACTION ON APPLICATION</div>
+        
+        <div class="cs-form-row">
+          <div class="row"> -->
+        <!-- 7.A) CERTIFICATION OF LEAVE CREDITS -->
+        <!-- <div class="col-md-6" style="border-right: 1px solid #000;">
+              <label class="cs-label">7.A) CERTIFICATION OF LEAVE CREDITS</label>
+              <div style="margin-top: 10px;">
+                <label style="font-size: 11px;">As of __________________</label>
+                <table class="table table-bordered table-condensed" style="margin-top: 5px;">
+                  <thead>
+                    <tr>
+                      <th></th>
+                      <th class="text-center">Vacation Leave</th>
+                      <th class="text-center">Sick Leave</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Total Earned</strong></td>
+                      <td><input type="text" class="form-control input-sm" ng-model="data.LeaveApplication.vacation_earned"></td>
+                      <td><input type="text" class="form-control input-sm" ng-model="data.LeaveApplication.sick_earned"></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Less this application</strong></td>
+                      <td><input type="text" class="form-control input-sm" ng-model="data.LeaveApplication.vacation_less"></td>
+                      <td><input type="text" class="form-control input-sm" ng-model="data.LeaveApplication.sick_less"></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Balance</strong></td>
+                      <td><input type="text" class="form-control input-sm" ng-model="data.LeaveApplication.vacation_balance"></td>
+                      <td><input type="text" class="form-control input-sm" ng-model="data.LeaveApplication.sick_balance"></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              
+              <div style="text-align: center; margin-top: 20px;">
+                <div style="display: inline-block; width: 70%;">
+                  <div style="border-top: 1px solid #000; padding-top: 5px;">
+                    <strong>IMELDA R. MAHINAY</strong><br>
+                    <small>MGDH I-MHRMO</small>
+                  </div>
+                </div>
+                <div style="margin-top: 10px;">
+                  <small>(Authorized Official)</small>
+                </div>
+              </div>
+            </div> -->
+
+        <!-- 7.B) RECOMMENDATION -->
+        <!-- <div class="col-md-6">
+              <label class="cs-label">7.B) RECOMMENDATION</label>
+              <div style="margin-top: 10px;">
+                <label class="cs-checkbox-group">
+                  <input icheck type="radio" name="recommendation" ng-model="data.LeaveApplication.recommendation" value="For approval">
+                  <span class="cs-checkbox-label">For approval</span>
+                </label>
+                
+                <label class="cs-checkbox-group" style="display: block; margin-top: 5px;">
+                  <input icheck type="radio" name="recommendation" ng-model="data.LeaveApplication.recommendation" value="For disapproval">
+                  <span class="cs-checkbox-label">For disapproval due to</span>
+                </label>
+                <textarea class="form-control" ng-model="data.LeaveApplication.disapproval_reason" rows="3" placeholder="Specify reason for disapproval" style="margin-top: 5px;"></textarea>
+              </div>
+              
+              <div style="text-align: center; margin-top: 20px;">
+                <div style="border-top: 1px solid #000; display: inline-block; width: 70%; margin-top: 30px; padding-top: 5px;">
+                  <small>(Authorized Official)</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div> -->
+
+        <!-- 7.C) APPROVED FOR & 7.D) DISAPPROVED -->
+        <!-- <div class="cs-form-row">
+          <div class="row">
+            <div class="col-md-6" style="border-right: 1px solid #000;">
+              <label class="cs-label">7.C) APPROVED FOR:</label>
+              <div style="margin-top: 10px;">
+                <div class="row">
+                  <div class="col-md-12">
+                    <input type="text" class="form-control" ng-model="data.LeaveApplication.days_with_pay" placeholder="_____________ Days with Pay">
+                  </div>
+                </div>
+                <div class="row" style="margin-top: 5px;">
+                  <div class="col-md-12">
+                    <input type="text" class="form-control" ng-model="data.LeaveApplication.days_without_pay" placeholder="_____________ Days without Pay">
+                  </div>
+                </div>
+                <div class="row" style="margin-top: 5px;">
+                  <div class="col-md-12">
+                    <input type="text" class="form-control" ng-model="data.LeaveApplication.others_specify" placeholder="_____________ Others (Specify)">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <label class="cs-label">7.D) DISAPPROVED TO:</label>
+              <div style="margin-top: 10px;">
+                <textarea class="form-control" ng-model="data.LeaveApplication.disapproved_reason_final" rows="4" placeholder="Specify reason"></textarea>
+              </div>
+            </div>
+          </div>
+        </div> -->
+
+        <!-- MUNICIPAL MAYOR SIGNATURE -->
+        <!-- <div class="cs-form-row">
+          <div style="text-align: center; padding: 20px 0;">
+            <div style="border-top: 1px solid #000; display: inline-block; width: 50%; padding-top: 5px;">
+              <strong>NATIVIDAD ISABEL R. MAGBALON, M.D.</strong><br>
+              <small>Municipal Mayor</small>
+            </div>
+          </div>
+        </div> -->
+
+        <!-- HIDDEN FIELDS FOR COMPATIBILITY -->
+        <input type="hidden" ng-model="data.LeaveApplication.reference">
+        <input type="hidden" ng-model="data.LeaveApplication.employee_id">
+        <input type="hidden" ng-model="data.LeaveApplication.employee_name">
+        <input type="hidden" ng-model="data.LeaveApplication.emp_num">
+        <input type="hidden" ng-model="data.LeaveApplication.reason_id">
+        <input type="hidden" ng-model="data.LeaveApplication.other_reason">
+        <input type="hidden" ng-model="data.LeaveApplication.attachment">
+        <input type="hidden" ng-model="data.LeaveApplication.half_day">
+        <input type="hidden" ng-model="data.LeaveApplication.date_halfday">
+        <input type="hidden" ng-model="data.LeaveApplication.period">
+
+      </form>
+
+      <div class="clearfix"></div>
+      <hr>
+      <div class="row">
+        <div class="col-md-2 pull-right">
+          <button class="btn btn-primary btn-sm btn-block" ng-click="save()">SAVE</button>
+        </div>
+        <div class="col-md-2 pull-right">
+          <button class="btn btn-default btn-sm btn-block" ng-click="printForm()"><i class="fa fa-print"></i> PRINT</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  $('#form').validationEngine('attach');
+
+  // Initialize datepickers
+  $('.datepicker').datepicker({
+    format: 'yyyy-mm-dd',
+    autoclose: true
+  });
+
+  // Attach a simple file change handler so the selected file is available to Angular
+  angular.element(document).ready(function(){
+    var $form = angular.element($('#form'));
+    if($form.length){
+      var scope = $form.scope();
+      scope.fileChanged = function(input){
+        var f = input.files && input.files[0];
+        if(f){
+          scope.data = scope.data || {};
+          scope.data.LeaveApplication = scope.data.LeaveApplication || {};
+          scope.data.LeaveApplication.attachment = 'uploads/leave_attachments/' + f.name;
+          scope.data.LeaveApplication.leave_attachment_file = f;
+          scope.$apply();
+        }
+      };
+    }
+  });
+</script>
+<!-- SEARCH EMPLOYEE MODAL -->
+<div class="modal fade" id="searched-employee-modal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header primary">
+        <button aria-hidden="true" data-dismiss="modal" class="close" type="button">×</button>
+        <h4 class="modal-title"><i class="fa fa-search"></i> SEARCH RESULT - (keyword: {{ searchTxt }})</h4>
+      </div>
+
+      <div class="modal-body">
+        <div class="row">
+          <div class="col-md-12">
+            <table class="table table-bordered vcenter table-striped table-condensed">
+              <thead>
+                <tr>
+                  <th class="w30px">#</th>
+                  <th class="text-center">ID NUMBER</th>
+                  <th class="text-center">NAME</th>
+                  <th class="text-center w100px">TYPE</th>
+                  <th class="w30px"></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr ng-repeat="employee in employees">
+                  <td>{{ (paginator.page - 1) * paginator.limit + $index + 1 }}</td>
+                  <td class="uppercase text-center">{{ employee.code }}</td>
+                  <td class="uppercase text-center">{{ employee.name }}</td>
+                  <td class="uppercase text-center">{{ employee.type }}</td>
+                  <td>
+                    <input icheck type="radio" name="employeeRadio" ng-model="selectedEmployee.id" value="{{employee.id}}" ng-change="selectEmployee(employee)">
+                  </td>
+                </tr>
+              </tbody>
+              <tfoot ng-show="paginator.pageCount > 0">
+                <tr>
+                  <td colspan="5" class="text-center">
+                    <ul class="pagination">
+                      <li class="pagination-page">
+                        <a href="javascript:void(0)" ng-click="searchEmployee({ page: 1 ,search: searchTxt})">&laquo;&laquo;</a>
+                      </li>
+                      <li class="prevPage {{ !paginator.prevPage? 'disabled':'' }}">
+                        <a href="javascript:void(0)" ng-click="searchEmployee({ page: paginator.page - 1, search: searchTxt })">&laquo;</a>
+                      </li>
+                      <li ng-repeat="page in pages" class="pagination-page {{ paginator.page == page.number ? 'active':''}}">
+                        <a href="javascript:void(0)" class="text-center" ng-click="searchEmployee({ page: page.number, search: searchTxt })">{{ page.number }}</a>
+                      </li>
+                      <li class="nextPage {{ !paginator.nextPage? 'disabled':'' }}">
+                        <a href="javascript:void(0)" ng-click="searchEmployee({ page: paginator.page + 1, search: searchTxt })">&raquo;</a>
+                      </li>
+                      <li class="pagination-page">
+                        <a href="javascript:void(0)" ng-click="searchEmployee({ page: paginator.pageCount, search: searchTxt })">&raquo;&raquo;</a>
+                      </li>
+                    </ul>
+                    <div class="clearfix"></div>
+                    <sup class="text-primary text-center">Page {{ paginator.page }} out of {{ paginator.pageCount }}</sup>
+                  </td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="btn-group btn-group-sm pull-right btn-min">
+          <button type="button" class="btn btn-danger btn-sm btn-min" data-dismiss="modal"><i class="fa fa-close"></i> CLOSE</button>
+          <button type="button" class="btn btn-primary btn-sm btn-min" ng-click="confirmEmployee()" data-dismiss="modal"><i class="fa fa-check"></i> OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- <div class="modal-footer">
+        <div class="btn-group btn-group-sm pull-right btn-min">
+          <button type="button" class="btn btn-danger btn-sm btn-min" data-dismiss="modal"><i class="fa fa-close"></i> CLOSE</button>
+          <button type="button" class="btn btn-primary btn-sm btn-min" ng-click="employeeData(employee.id)" data-dismiss="modal"><i class="fa fa-check"></i> OK</button>
+        </div>
+      </div> -->
+</div>
+</div>
+</div>

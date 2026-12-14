@@ -1,0 +1,28 @@
+# Runtime files
+/tmp/*
+!/tmp/.gitkeep
+*.log
+
+# Local configuration
+/Config/database.php
+/Config/email.php
+
+# Dependencies
+/lib
+/vendor/
+composer.phar
+
+/webroot/uploads/
+
+# IDE files
+/.idea/
+/.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Local server tools
+/phpMyAdmin/

@@ -1,0 +1,23 @@
+<div class="row">
+	<div class="col-md-4 offset-md-4">
+		<?php echo $this->Flash->render() ?>
+		<div class="card">
+			<h3 class="card-header">Forgot Password</h3>
+			<div class="card-body">
+        <?php echo $this->Form->create('User', array('url'=>array('controller'=>'main', 'action'=>'registers'), 'class'=>'', 'id'=>'', 'inputDefaults'=>array('label'=>false, 'div'=>false, 'class'=>'form-control' ))) ?>
+				<div class="from-group">
+					<?php echo $this->Form->control('email',['class'=>'form-control'])?>
+				</div>
+				<?php
+					echo $this->Form->button('Get New Password', ['class'=>'btn btn-primary']);
+					echo $this->Html->link('Login', ['action'=>'login'], ['class'=>'btn btn-success']);
+					echo $this->Form->end();
+				?>
+	          <button class="btn btn-primary pull-right btn-min">
+	            SIGN IN
+	          </button>
+        <?php echo $this->Form->end() ?>
+			</div>
+		</div>
+	</div>
+</div>
