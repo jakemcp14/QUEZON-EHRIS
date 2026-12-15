@@ -22922,203 +22922,127 @@ public function permanent() {
 
   }
 
-  public function casual_34_d(){
-
+  public function casual_34_a(){
     $conditions = array();
-
     $conditions['search'] = '';
 
-    if(isset($this->request->query['search'])){
-
-      $search = $this->request->query['search'];
-
-      $conditions['search'] = $search;
-
+    if (isset($this->request->query['search'])) {
+      $conditions['search'] = $this->request->query['search'];
     }
 
     $conditions['date'] = '';
 
-    if(isset($this->request->query['date'])) {
-
+    if (isset($this->request->query['date'])) {
       $date = date('Y-m-d', strtotime($this->request->query['date']));
-
-      $conditions['date'] = "AND DATE(PlantillaPersonnel.date_appointment) = '$date'"; 
-
+      $conditions['date'] = "AND DATE(PlantillaPersonnel.date_appointment) = '$date'";
     }
 
     if (isset($this->request->query['startDate']) && isset($this->request->query['endDate'])) {
-
-      $startDate = $this->request->query['startDate'];
-
-      $endDate = $this->request->query['endDate'];
-
+      $startDate = date('Y-m-d', strtotime($this->request->query['startDate']));
+      $endDate = date('Y-m-d', strtotime($this->request->query['endDate']));
       $conditions['date'] = "AND DATE(PlantillaPersonnel.date_appointment) >= '$startDate' AND DATE(PlantillaPersonnel.date_appointment) <= '$endDate'";
-
-    } 
+    }
 
     $conditions['office_id'] = '';
-
     $office_name = '';
 
-    if(isset($this->request->query['office_id'])) {
-
+    if (isset($this->request->query['office_id'])) {
       $office_id = $this->request->query['office_id'];
-
-      $conditions['office_id'] = "AND Casual.office_id = '$office_id'"; 
-
+      $conditions['office_id'] = "AND Casual.office_id = '$office_id'";
       $off = $this->PlantillaOffice->findById($office_id);
-
-      $office_name = @$off['PlantillaOffice']['name'];
-
+      $office_name = strtoupper(@$off['PlantillaOffice']['name']);
     }
 
     $this->loadModel('Report');
-
     $tmpData = $this->Report->query($this->Report->getAllCasual($conditions));
 
     require("wordwrap.php");
     $pdf = new ConductPDF();
-    $pdf->footerBool = true;
-    $pdf->footerSystem = true;
-    $pdf->AliasNbPages();
-    $pdf->SetMargins(10,10,10);
-    $pdf->AddPage("L", "Letter", 0);
-    $pdf->SetFont("Times", '', 10);
-    $pdf->Rect(195,10,75,10);
-    $pdf->Cell(202,5,'CS Form No. 34-D',0,0,'L');
-    $pdf->Cell(40,5,'For Accredited/Deregulated',0,0,'C');
-    $pdf->Ln();
-    $pdf->Cell(202,5,'Revised 2018',0,0,'L');
-    $pdf->Cell(40,5,'Government Owned Controlled Corporation',0,0,'C');
-    $pdf->Ln();
-    $pdf->Cell(202,5,'',0,0,'L');
-    $pdf->Cell(40,5,'(Stamp of Date of Receipt)',0,0,'C');
-    $pdf->Ln();
-    $pdf->Cell(0,5,'',0,1,'C');
-    $pdf->Cell(0,5,'12F, Sycip Law Center, 105 Paseo De Roxas, Legaspi Village, Makati City 120',0,1,'C');
-    $pdf->SetFont("Times", '', 12);
-    $pdf->Cell(0,5,'PLANTILLA OF CASUAL APPOINTMENTS',0,1,'C');
-    $pdf->Ln();
-    $pdf->SetFont("Times", '', 10);
-    $pdf->Cell(35,5,'Department/Office   : '.$office_name,0,0,'L');
-    $pdf->Cell(150,5,'',0,0,'L');
-    $pdf->Cell(35,5,'Source of Fund : ',0,0,'L');
-    $pdf->Cell(40,5,'',0,0,'L');
-    $pdf->Line(45,$pdf->getY() + 4,115,$pdf->getY() + 4);
-    $pdf->Line(225,$pdf->getY() + 4,270,$pdf->getY() + 4);
-    $pdf->Ln(10);
-    $pdf->SetFont("Times", '', 6.5);
-    $pdf->Cell(85,5,'NAME OF APPOINTEE/S','LTR',0,'C');
-    $pdf->Cell(30,5,'','LTR',0,'C');
-    $pdf->Cell(20,5,'','LTR',0,'C');
-    $pdf->Cell(25,5,'','LTR',0,'C');
-    $pdf->Cell(30,5,'','LTR',0,'C');
-    $pdf->Cell(20,5,'NATURE OF','LTR',0,'C');
-    $pdf->Cell(50,5,' ','LTR',0,'C');
-    $pdf->Ln();
-    $pdf->SetFont("Times", '', 6.5);
-    $pdf->Cell(5,5,'','LTR',0,'C');
-    $pdf->Cell(20,5,'','LTR',0,'C');
-    $pdf->Cell(25,5,'','LTR',0,'C');
-    $pdf->Cell(15,5,'Name','LTR',0,'C');
-    $pdf->Cell(20,5,'','LTR',0,'C');
-    $pdf->Cell(30,5,'POSITION TITLE','LR',0,'C');
-    $pdf->Cell(20,5,'EQUIVALENT','LR',0,'C');
-    $pdf->Cell(25,5,'DAILY WAGE','LR',0,'C');
-    $pdf->Cell(30,5,'PERIOD OF EMPLOYMENT','LR',0,'C');
-    $pdf->Cell(20,5,'APPOINTMENT','LR',0,'C');
-    $pdf->Cell(50,5,'ACKNOWLEDGEMENT OF APPOINTEE/S','LR',0,'C');
-    $pdf->Ln();
-    $pdf->SetFont("Times", '', 6.5);
-    $pdf->Cell(5,5,'','LR',0,'C');
-    $pdf->Cell(20,5,'Last Name','LR',0,'C');
-    $pdf->Cell(25,5,'First Name','LR',0,'C');
-    $pdf->Cell(15,5,'Extension','LR',0,'C');
-    $pdf->Cell(20,5,'Middle Name','LR',0,'C');
-    $pdf->Cell(30,5,'(Do not abbreviate)','LR',0,'C');
-    $pdf->Cell(20,5,'SALARY/ JOB','LR',0,'C');
-    $pdf->Cell(25,5,'','LR',0,'C');
-    $pdf->Cell(15,5,'From','LTR',0,'C');
-    $pdf->Cell(15,5,'To','LTR',0,'C');
-    $pdf->Cell(20,5,'(Original/','LR',0,'C');
-    $pdf->Cell(25,5,'','LTR',0,'C');
-    $pdf->Cell(25,5,'','LTR',0,'C');
-    $pdf->Ln();
-    $pdf->SetFont("Times", '', 6.5);
-    $pdf->Cell(5,5,'','LR',0,'C');
-    $pdf->Cell(20,5,'','LR',0,'C');
-    $pdf->Cell(25,5,'','LR',0,'C');
-    $pdf->Cell(15,5,'(Jr/III)','LR',0,'C');
-    $pdf->Cell(20,5,'','LR',0,'C');
-    $pdf->Cell(30,5,'','LR',0,'C');
-    $pdf->Cell(20,5,'/PAY GRADE','LR',0,'C');
-    $pdf->Cell(25,5,'','LR',0,'C');
-    $pdf->Cell(15,5,'(mm/dd/yyyy)','LR',0,'C');
-    $pdf->Cell(15,5,'(mm/dd/yyyy)','LR',0,'C');
-    $pdf->Cell(20,5,'Reappointment/','LR',0,'C');
-    $pdf->Cell(25,5,'Signature','LR',0,'C');
-    $pdf->Cell(25,5,'Date Received','LR',0,'C');
-    $pdf->Ln();
-    $pdf->SetFont("Times", '', 6.5);
-    $pdf->Cell(5,5,'',1,0,'C');
-    $pdf->Cell(20,5,'',1,0,'C');
-    $pdf->Cell(25,5,'',1,0,'C');
-    $pdf->Cell(15,5,'',1,0,'C');
-    $pdf->Cell(20,5,'',1,0,'C');
-    $pdf->Cell(30,5,'','LBR',0,'C');
-    $pdf->Cell(20,5,'','LBR',0,'C');
-    $pdf->Cell(25,5,'','LBR',0,'C');
-    $pdf->Cell(15,5,'','LBR',0,'C');
-    $pdf->Cell(15,5,'','LBR',0,'C');
-    $pdf->Cell(20,5,'Reemployment)','LBR',0,'C');
-    $pdf->Cell(25,5,'','LBR',0,'C');
-    $pdf->Cell(25,5,'','LBR',0,'C');
-    $pdf->Ln();
-    $pdf->SetFont("Times", '', 6.5);
-    $pdf->SetWidths(array(5,20,25,15,20,30,20,25,15,15,20,25,25));
-    $pdf->SetAligns(array('C','L','L','L','L','L','L','R','C','C','C','C','C'));
+    $pdf->footerBool = false;
+    $pdf->SetMargins(10, 10, 10);
 
-    if(!empty($tmpData)){
+    $editedTemplatePath = APP . 'webroot' . DS . 'assets' . DS . 'img' . DS . 'plantilla_of_casual_appointments_edited.jpg';
+    $templatePath = APP . 'webroot' . DS . 'assets' . DS . 'img' . DS . 'plantilla_of_casual_appointments.jpg';
+    if (file_exists($editedTemplatePath)) {
+      $templatePath = $editedTemplatePath;
+    }
+    $templateWidth = 279.4;
+    $templateHeight = 215.9;
 
-      foreach ($tmpData as $key => $data){
+    // 1650 x 1275 source-image coordinates are converted by this scale.
+    $scaleX = $templateWidth / 1650;
+    $scaleY = $templateHeight / 1275;
+    $tableTop = 579 * $scaleY;
+    $rowHeight = 29 * $scaleY;
+    $columns = array(
+      1 => array(180, 89, 'L'),
+      2 => array(270, 99, 'L'),
+      3 => array(369, 66, 'C'),
+      4 => array(450, 105, 'L'),
+      5 => array(540, 106, 'L'),
+      6 => array(646, 62, 'R'),
+      7 => array(756, 61, 'C'),
+      8 => array(836, 61, 'C'),
+      9 => array(936, 58, 'C'),
+      10 => array(1036, 87, 'C'),
+    );
 
+    $batches = !empty($tmpData) ? array_chunk($tmpData, 10) : array(array());
+
+    foreach ($batches as $batchIndex => $batch) {
+      $pdf->AddPage("L", "Letter", 0);
+      $pdf->SetAutoPageBreak(false);
+      $pdf->Image($templatePath, 0, 0, $templateWidth, $templateHeight);
+
+      $pdf->SetFont("Arial", '', 8);
+      $pdf->SetTextColor(0, 0, 0);
+
+      $departmentX = 151 * $scaleX;
+      $departmentY = 361 * $scaleY;
+      $pdf->SetXY($departmentX, $departmentY);
+      $pdf->SetFont("Arial", '', 7.5);
+      $pdf->Cell(105, 4, $office_name, 0, 0, 'L');
+
+      $sourceX = 1140 * $scaleX;
+      $pdf->SetXY($sourceX, $departmentY);
+      $pdf->Cell(76, 4, '', 0, 0, 'L');
+
+      $items = ($batchIndex === 0 && empty($tmpData)) ? array() : $batch;
+
+      foreach ($items as $rowIndex => $data) {
         $tmp = $data['Report'];
+        $values = array(
+          1 => strtoupper((string) $tmp['lastName']),
+          2 => strtoupper((string) $tmp['firstName']),
+          3 => strtoupper((string) $tmp['extension']),
+          4 => strtoupper((string) $tmp['middleName']),
+          5 => strtoupper((string) $tmp['position_name']),
+          6 => (string) $tmp['salary_grade'],
+          7 => is_numeric($tmp['daily_wage']) ? number_format((float) $tmp['daily_wage'], 2) : '',
+          8 => fdate($tmp['date_from'], 'm/d/Y'),
+          9 => fdate($tmp['date_to'], 'm/d/Y'),
+          10 => strtoupper((string) $tmp['appointment_nature']),
+        );
 
-        $pdf->Row2(array(
+        $rowY = $tableTop + ($rowIndex * $rowHeight);
 
-          $key + 1,
+        foreach ($values as $columnIndex => $value) {
+          list($sourceX, $sourceWidth, $alignment) = $columns[$columnIndex];
+          $cellX = $sourceX * $scaleX;
+          $cellWidth = $sourceWidth * $scaleX;
 
-          $tmp['lastName'],
+          $availableWidth = $cellWidth - 1.2;
+          $fontSize = 5;
+          $pdf->SetFont("Arial", '', $fontSize);
+          while ($pdf->GetStringWidth($value) > $availableWidth && $fontSize > 2.5) {
+            $fontSize -= 0.25;
+            $pdf->SetFont("Arial", '', $fontSize);
+          }
 
-          $tmp['firstName'],
-
-          $tmp['extension'],
-
-          $tmp['middleName'],
-
-          $tmp['position_name'],
-
-          $tmp['salary_grade'],
-
-          $tmp['daily_wage'],
-
-          fdate($tmp['date_from'],'m/d/Y'),
-
-          fdate($tmp['date_to'],'m/d/Y'),
-
-          $tmp['appointment_nature'],
-
-          '',
-
-          '',
-
-        ));
-
+          $pdf->SetXY($cellX + 0.6, $rowY + 0.5);
+          $pdf->Cell($availableWidth, $rowHeight - 0.8, $value, 0, 0, $alignment);
+        }
       }
-
-    }else{
-
-      $pdf->Cell(260,5,'No data available.',1,1,'C');
 
     }
     // $pdf->Ln(15);

@@ -1262,11 +1262,11 @@ app.controller('CasualAppointmentController', function($scope,Select, CasualAppo
 
     if ($scope.printCondition !== '') {
 
-      printTable(base + 'print/casual_34_d?print=1' + $scope.printCondition);
+      printTable(base + 'print/casual_34_a?print=1' + $scope.printCondition);
 
     }else{
 
-      printTable(base + 'print/casual_34_d?print=1');
+      printTable(base + 'print/casual_34_a?print=1');
 
     }
 

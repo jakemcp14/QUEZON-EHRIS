@@ -5,11 +5,11 @@
     <div class="row">
       <div class="col-md-12">
         <ul class="nav nav-tabs" role="tablist">
-          <li class="active"><a data-target="#34-d" role="tab" data-toggle="tab">CS FORM No. 34-D</a></li>
-          <li><a data-target ="#34-f" role="tab" data-toggle="tab">CS FORM No. 34-F</a></li>
+          <li class="active"><a data-target="#34-a" role="tab" data-toggle="tab">CS FORM No. 34-A</a></li>
+          <li><a data-target="#34-f" role="tab" data-toggle="tab">CS FORM No. 34-F</a></li>
         </ul>
         <div class="tab-content">
-          <div class="tab-pane active" id="34-d">
+          <div class="tab-pane active" id="34-a">
             <div class="clearfix"></div><hr>
 
             <div class="col-md-8">
