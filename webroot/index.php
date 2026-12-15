@@ -4,8 +4,7 @@ if (!defined('DS')) {
 	define('DS', DIRECTORY_SEPARATOR);
 }
 
-define('CAKE_CORE_INCLUDE_PATH', 'C:\xampp\htdocs\ehris-quezon\lib');
-// define('CAKE_CORE_INCLUDE_PATH', 'C:\xampp\htdocs\ehris-quezon\lib');
+define('CAKE_CORE_INCLUDE_PATH', dirname(dirname(__FILE__)) . DS . 'lib');
 
 if (!defined('ROOT')) {
 	define('ROOT', dirname(dirname(dirname(__FILE__))));

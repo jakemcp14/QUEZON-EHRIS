@@ -5,9 +5,9 @@ class DATABASE_CONFIG {
     'datasource' => 'Database/Mysql',
     'persistent' => false,
     'host'       => 'localhost',
-    'login'      => 'u1rsgflayrowx',
-    'password'   => 'FcjvD4<2f;c6',
-    'database'   => 'dbsdlgco3459dl',
+    'login'      => 'root',
+    'password'   => '',
+    'database'   => 'quezon',
     'encoding'   => 'UTF8'
   );
 

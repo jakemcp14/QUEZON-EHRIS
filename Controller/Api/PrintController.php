@@ -19374,7 +19374,7 @@ public function permanent() {
 
           'PlantillaPosition' => array('name'),
 
-          'PlantillaOffice' => array('name'),
+          'PlantillaOffice' => array('name', 'certify', 'approver', 'confirmee'),
 
           'EmploymentStatus' => array('name'),
 
@@ -19401,6 +19401,112 @@ public function permanent() {
       )
 
     ));
+
+    $appointmentTimestamp = !empty($data['PlantillaPersonnel']['date_appointment'])
+      ? strtotime($data['PlantillaPersonnel']['date_appointment'])
+      : false;
+    $appointmentDate = $appointmentTimestamp !== false ? date('F j, Y', $appointmentTimestamp) : '';
+    $appointmentDayMonth = $appointmentTimestamp !== false ? date('F j', $appointmentTimestamp) : '';
+    $appointmentYear = $appointmentTimestamp !== false ? date('y', $appointmentTimestamp) : '';
+    $agencyName = trim((string)$this->Global->Settings('lgu_name'));
+    $agencyAddress = trim((string)$this->Global->Settings('address'));
+    $appointingOfficer = trim((string)$this->Global->Settings('mayor'));
+
+    $officeDetails = isset($data['Employee']['PlantillaOffice'])
+      ? $data['Employee']['PlantillaOffice']
+      : array();
+    $officeCertifier = isset($officeDetails['certify']) ? trim((string)$officeDetails['certify']) : '';
+    $officeApprover = isset($officeDetails['approver']) ? trim((string)$officeDetails['approver']) : '';
+    $officeConfirmee = isset($officeDetails['confirmee']) ? trim((string)$officeDetails['confirmee']) : '';
+
+    $previousIncumbentName = '';
+    $previousIncumbentStatus = '';
+    if (!empty($data['PlantillaPersonnel']['item_number'])) {
+      $previousConditions = array(
+        'PlantillaPersonnel.item_number' => $data['PlantillaPersonnel']['item_number'],
+        'PlantillaPersonnel.id !=' => $data['PlantillaPersonnel']['id'],
+        'PlantillaPersonnel.visible' => true,
+      );
+      if ($appointmentTimestamp !== false) {
+        $previousConditions['PlantillaPersonnel.date_appointment <'] =
+          date('Y-m-d', $appointmentTimestamp);
+      }
+
+      $previousAppointment = $this->PlantillaPersonnel->find('first', array(
+        'conditions' => $previousConditions,
+        'contain' => array(
+          'Employee' => array(
+            'EmploymentStatus' => array('name'),
+          ),
+        ),
+        'order' => array(
+          'PlantillaPersonnel.date_appointment' => 'DESC',
+          'PlantillaPersonnel.id' => 'DESC',
+        ),
+      ));
+
+      if (!empty($previousAppointment)) {
+        $previousEmployee = isset($previousAppointment['Employee'])
+          ? $previousAppointment['Employee']
+          : array();
+        $previousStatus = isset($previousEmployee['EmploymentStatus'])
+          ? $previousEmployee['EmploymentStatus']
+          : array();
+        $previousIncumbentName = !empty($previousAppointment['PlantillaPersonnel']['employee_name'])
+          ? trim((string)$previousAppointment['PlantillaPersonnel']['employee_name'])
+          : (isset($previousEmployee['proper_name']) ? trim((string)$previousEmployee['proper_name']) : '');
+        $previousIncumbentStatus = isset($previousStatus['name'])
+          ? trim((string)$previousStatus['name'])
+          : '';
+      }
+    }
+
+    $publication = array();
+    if (!empty($data['Employee']['PlantillaPosition']['id'])) {
+      $publication = $this->PublicationVacantPosition->find('first', array(
+        'conditions' => array(
+          'PublicationVacantPosition.PlantillaPositionId' => $data['Employee']['PlantillaPosition']['id'],
+          'PublicationVacantPosition.visible' => true,
+        ),
+        'contain' => array(
+          'PlantillaOffice' => array('name'),
+        ),
+        'order' => array(
+          'PublicationVacantPosition.postingDate' => 'DESC',
+          'PublicationVacantPosition.id' => 'DESC',
+        ),
+      ));
+    }
+    $publicationFields = isset($publication['PublicationVacantPosition'])
+      ? $publication['PublicationVacantPosition']
+      : array();
+    $publicationOffice = isset($publication['PlantillaOffice'])
+      ? $publication['PlantillaOffice']
+      : array();
+    $publicationLocation = isset($publicationFields['offices'])
+      ? trim((string)$publicationFields['offices'])
+      : '';
+    if ($publicationLocation === '' && isset($publicationOffice['name'])) {
+      $publicationLocation = trim((string)$publicationOffice['name']);
+    }
+    $publicationStartTimestamp = !empty($publicationFields['postingDate'])
+      ? strtotime($publicationFields['postingDate'])
+      : false;
+    $publicationEndTimestamp = !empty($publicationFields['closingDate'])
+      ? strtotime($publicationFields['closingDate'])
+      : false;
+    $publicationStart = $publicationStartTimestamp !== false
+      ? date('m/d', $publicationStartTimestamp)
+      : '';
+    $publicationEnd = $publicationEndTimestamp !== false
+      ? date('m/d', $publicationEndTimestamp)
+      : '';
+    $publicationStartYear = $publicationStartTimestamp !== false
+      ? date('y', $publicationStartTimestamp)
+      : '';
+    $publicationEndYear = $publicationEndTimestamp !== false
+      ? date('y', $publicationEndTimestamp)
+      : '';
 
     $data['PlantillaPersonnel']['date_appointment'] = !is_null($data['PlantillaPersonnel']['date_appointment'])? date('m/d/Y', strtotime($data['PlantillaPersonnel']['date_appointment'])):'N/A';
 
@@ -19432,36 +19538,113 @@ public function permanent() {
     require("modified_wordwrap.php");
     $pdf = new ConductPDF();
     $pdf->SetMargins(10,10,10);
+    $pdf->SetAutoPageBreak(false);
     $pdf->AddPage("P", "Legal", 0);
     $pdf->SetFont("Times", 'B', 10);
-    $pdf->Image($this->serverUrl() .'/assets/img/CSC-1_edited.png',0,0,215 ,357);
-    $pdf->Ln(78);
+    $pdf->Image($this->serverUrl() .'/assets/img/appointment_form_1-edited.png',0,0,215 ,357);
+    $pdf->Ln(74);
     $pdf->SetFont("Arial", 'B', 9);
-    $pdf->Cell(38,5,'',0,0,'L');
-    $pdf->Cell(150,5,$data['Employee']['proper_name'],0,0,'L');
+    $pdf->Cell(38,4,'',0,0,'L');
+    $pdf->Cell(150,4,$data['Employee']['proper_name'],0,0,'L');
     $pdf->Ln(10);
     $pdf->SetFont("Arial", 'B', 9);
-    $pdf->Cell(72,5,'',0,0,'L');
-    $pdf->Cell(100,5,$data['Employee']['PlantillaPosition']['name'],0,0,'L');
+    $pdf->Cell(72,4,'',0,0,'L');
+    $pdf->Cell(110,5,$data['Employee']['PlantillaPosition']['name'],0,0,'L');
     $pdf->Cell(15,5,$data['PlantillaPersonnel']['salary_grade'],0,0,'L');
     $pdf->Ln(12);
     $pdf->SetFont("Arial", 'B', 9);
-    $pdf->Cell(25,5,'',0,0,'L');
-    $pdf->Cell(75,5,strtoupper(@$data['Employee']['EmploymentStatus']['name']),0,0,'L');
-    $pdf->Cell(15,5,@$data['Employee']['PlantillaOffice']['name'],0,0,'L');
-    $pdf->Ln(13);
+    $pdf->Cell(25,4,'',0,0,'L');
+    $pdf->Cell(75,4,strtoupper(@$data['Employee']['EmploymentStatus']['name']),0,0,'L');
+    $pdf->Cell(15,4,@$data['Employee']['PlantillaOffice']['name'],0,0,'L');
+    $pdf->Ln(12);
     $pdf->SetFont("Arial", 'I', 7);
-    $pdf->Cell(57,5,'',0,0,'L');
-    $pdf->Cell(95,5,strtoupper(convert_decimal($data['PlantillaPersonnel']['authorized']/12)),0,0,'L');
+    $pdf->Cell(57,4,'',0,0,'L');
+    $pdf->Cell(110,4,strtoupper(convert_decimal($data['PlantillaPersonnel']['authorized']/12)),0,0,'L');
     $pdf->SetFont("Arial", 'B', 9);
-    $pdf->Cell(15,5,fnumber($data['PlantillaPersonnel']['authorized']/12),0,0,'L');
-    $pdf->Ln(17);
+    $pdf->Cell(8,4,fnumber($data['PlantillaPersonnel']['authorized']/12),0,0,'R');
+    $pdf->Ln(18);
     $pdf->SetFont("Arial", 'B', 9);
-    $pdf->Cell(80,5,'',0,0,'L');
-    $pdf->Cell(75,5,$data['PlantillaPersonnel']['appointment_nature'],0,0,'L');
+    $pdf->Cell(80,4,'',0,0,'L');
+    $pdf->Cell(75,4,$data['PlantillaPersonnel']['appointment_nature'],0,0,'L');
+
+    $pdf->SetFont("Arial", 'B', 9);
+    $pdf->SetXY(72, 57);
+    $pdf->Cell(72, 4, $agencyName, 0, 0, 'C');
+    $pdf->SetXY(72, 64);
+    $pdf->Cell(72, 4, $agencyAddress, 0, 0, 'C');
+    $pdf->SetXY(158, 39);
+    $pdf->Cell(40, 4, $appointmentDate, 0, 0, 'C');
+    $pdf->SetXY(20, 147.5);
+    $pdf->Cell(78, 4, $previousIncumbentName, 0, 0, 'L');
+    $pdf->SetXY(90, 147.5);
+    $pdf->Cell(78, 4, $previousIncumbentStatus, 0, 0, 'L');
+    $pdf->SetXY(176, 147.5);
+    $pdf->Cell(32, 4, isset($data['PlantillaPersonnel']['item_number']) ? $data['PlantillaPersonnel']['item_number'] : '', 0, 0, 'L');
+    $pdf->SetXY(32, 155.5);
+    $pdf->Cell(24, 4, '', 0, 0, 'L');
+    $pdf->SetXY(139, 201.5);
+    $pdf->Cell(50, 4, $appointingOfficer, 0, 0, 'C');
+    $pdf->SetXY(147, 222.5);
+    $pdf->Cell(30, 2, $appointmentDate, 0, 0, 'C');
+    $pdf->SetFont("Arial", 'B', 9);
+    $pdf->SetXY(26, 262);
+    $pdf->Cell(160, 4, '', 0, 0, 'L');
+    $pdf->SetXY(26, 269);
+    $pdf->Cell(160, 4, '', 0, 0, 'L');
+    $pdf->SetXY(26, 276);
+    $pdf->Cell(160, 4, '', 0, 0, 'L');
+    $pdf->SetXY(15, 297.5);
+    $pdf->Cell(65, 0, $officeCertifier, 0, 0, 'C');
+    $pdf->SetXY(22, 319);
+    $pdf->Cell(55, 8, '', 0, 0, 'C');
+    $pdf->SetXY(145, 319);
+    $pdf->Cell(55, 4, '', 0, 0, 'C');
+
     $pdf->AddPage("P", "Legal", 0);
     $pdf->SetFont("Arial", 'B', 9);
-    $pdf->Image($this->serverUrl() .'/assets/img/CSC-2.png',0,0,215 ,357);
+    $pdf->Image($this->serverUrl() .'/assets/img/appointment_form_2.png',0,0,215 ,357);
+    $pdf->SetFont("Arial", 'B', 9);
+    $pdf->SetXY(84, 53.5);
+    $pdf->Cell(52, 4, $publicationLocation, 0, 0, 'C');
+    $pdf->SetFont("Arial", 'B', 9);
+    $pdf->SetXY(153, 53.5);
+    $pdf->Cell(4, 4, $publicationStart, 0, 0, 'C');
+    $pdf->SetXY(183, 53.5);
+    $pdf->Cell(4, 4, $publicationEnd, 0, 0, 'C');
+    $pdf->SetXY(28, 61.5);
+    $pdf->Cell(2, 4, $publicationStartYear, 0, 0, 'C');
+    $pdf->SetXY(121, 61.5);
+    $pdf->Cell(19, 4, $publicationStart, 0, 0, 'C');
+    $pdf->SetXY(149, 61.5);
+    $pdf->Cell(19, 4, $publicationEnd, 0, 0, 'C');
+    $pdf->SetXY(182, 61.5);
+    $pdf->Cell(4, 4, $publicationEndYear, 0, 0, 'C');
+    $pdf->SetXY(81, 75.5);
+    $pdf->Cell(40, 8, $appointmentDayMonth, 0, 0, 'C');
+    $pdf->SetXY(125, 75.5);
+    $pdf->Cell(2, 8, $appointmentYear, 0, 0, 'C');
+    $pdf->SetFont("Arial", 'B', 9);
+    $pdf->SetXY(117, 85.5);
+    $pdf->Cell(72, 8, $officeApprover, 0, 0, 'C');
+    $pdf->SetXY(10, 134);
+    $pdf->Cell(54, 4, $appointmentDate, 0, 0, 'C');
+    $pdf->SetXY(119, 149.5);
+    $pdf->Cell(75, 4, $officeConfirmee, 0, 0, 'C');
+    $pdf->SetFont("Arial", 'B', 9);
+    $pdf->SetXY(15, 202.85);
+    $pdf->Cell(190, 5, '', 0, 0, 'L');
+    $pdf->SetXY(15, 210.7);
+    $pdf->Cell(190, 5, '', 0, 0, 'L');
+    $pdf->SetXY(15, 218.7);
+    $pdf->Cell(190, 5, '', 0, 0, 'L');
+    $pdf->SetXY(15, 226.75);
+    $pdf->Cell(190, 5, '', 0, 0, 'L');
+    $pdf->SetFont("Arial", 'B', 7);
+    $pdf->SetXY(178, 322);
+    $pdf->Cell(18, 8, '', 0, 0, 'C');
+    $pdf->SetFont("Arial", 'B', 9);
+    $pdf->SetXY(135, 330.5);
+    $pdf->Cell(52, 8, $data['Employee']['proper_name'], 0, 0, 'C');
     $pdf->Ln(5);
 
     $pdf->output();
