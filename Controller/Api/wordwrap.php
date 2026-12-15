@@ -1627,7 +1627,7 @@ class ConductPDF extends FPDF
     }
   }
 
-  function RowLegal($data, $type = '')
+  function RowLegal($data, $type = '', $lineHeight = 5)
   {
 
     //Calculate the height of the row
@@ -1639,7 +1639,7 @@ class ConductPDF extends FPDF
       $nb = max($nb, $this->NbLines($this->widths[$i], $data[$i]));
     }
 
-    $h = 5 * $nb;
+    $h = $lineHeight * $nb;
 
     //Issue a page break first if needed
 
@@ -1665,7 +1665,7 @@ class ConductPDF extends FPDF
 
       //Print the text
 
-      $this->MultiCell($w, 5, $data[$i], 0, $a);
+      $this->MultiCell($w, $lineHeight, $data[$i], 0, $a);
 
       //Put the position to the right of the cell
 

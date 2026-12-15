@@ -22268,431 +22268,443 @@ public function permanent() {
 
     require("wordwrap.php");
     $pdf = new ConductPDF();
-    $pdf->footerBool = true;
-    $pdf->footerSystem = true;
+    $pdf->footerBool = false;
+    $pdf->footerSystem = false;
     $pdf->AliasNbPages();
     $pdf->SetMargins(10,10,10);
+    $pdf->SetAutoPageBreak(false,0);
     $pdf->AddPage("L", "Legal", 0);
-    
-    $pdf->Ln(2);
-    $pdf->SetFont("Times", 'BI', 6.5);
-    $pdf->Cell(-3.4,5,'',0,0,'L');
-    $pdf->Cell(0,5,'CS Form No. 2',0,0,'L');
-    $pdf->Ln(4.5);
-    $pdf->SetFont("Times", 'BI', 5.5);
-    $pdf->Cell(-3.4,5,'',0,0,'L');
-    $pdf->Cell(233,5,'Revised 2018',0,0,'L');
-    $pdf->SetFont("Times", 'I', 6.5);
-    $pdf->Cell(35,4.2,'','BTL',0,'L');
-    $pdf->Cell(0,4.2,'For Use of Accredited Agencies Only','TB',0,'L');
-    $pdf->Cell(3.5,4.2,'','BTR',0,'L');
-    $pdf->Ln(5.5);
-    $pdf->SetFont("Times", '', 8);
-    $pdf->Cell(0,4.2,'REPORT ON APPOINTMENTS ISSUED (RAI)',0,0,'C');
-    $pdf->Ln(3.8);
-    $pdf->SetFont("Times", 'I', 6);
-    $pdf->Cell(0,4.2,'For the month of ______________________________________',0,0,'C');
-    $pdf->Ln(3.2);
-    $pdf->SetFont("Times", '', 6);
-    $pdf->Cell(248,5,'',0,0,'L');
-    $pdf->Cell(0,4.2,'Date received by CSC FO:',0,0,'L');
-    $pdf->Line(285,$pdf->getY() + 3,349,$pdf->getY() + 3);
-    $pdf->Ln(8);
-    $pdf->SetFont("Times", '', 8);
-    $pdf->Cell(-1,5,'',0,0,'L');
-    $pdf->Cell(88.5,4.2,'AGENCY:',0,0,'L');
-    $pdf->Line(25,$pdf->getY() + 3,82,$pdf->getY() + 3);
-    $pdf->SetFont("Times", '', 6.5);
-    $pdf->Cell(141,4.2,'CSC Resolution No:',0,0,'L');
-    $pdf->Line(119,$pdf->getY() + 3,146,$pdf->getY() + 3);
-    $pdf->Cell(0,4.2,'CSC FO In-charge:',0,0,'L');
-    $pdf->Line(260,$pdf->getY() + 3,349,$pdf->getY() + 3);
-    $pdf->Ln(5.5);
-    $pdf->SetFont("Times", 'B', 6);
-    $pdf->Cell(-3.5,5,'',0,0,'L');
-    $pdf->Cell(18,4.2,'INSTRUCTIONS:',0,0,'L');
-    $pdf->SetFont("Times", '', 6);
-    $pdf->Cell(88.5,4.2,'(1) Fill-out the data needed in the form completely and accurately.',0,0,'L');
-    $pdf->Ln(2.5);
-    $pdf->Cell(14.5,5,'',0,0,'L');
-    $pdf->Cell(88.5,4.2,'(2) Do not abbreviate entries in the form.',0,0,'L');
-    $pdf->Ln(2.5);
-    $pdf->Cell(14.5,5,'',0,0,'L');
-    $pdf->Cell(88.5,4.2,'(3) Accomplish the Checklist of Common Requirements and sign the certification.',0,0,'L');
-    $pdf->Ln(2.5);
-    $pdf->Cell(14.5,5,'',0,0,'L');
-    $pdf->Cell(88.5,4.2,'(4) Submit the duly accomplished form in electonic and printed copy (2 copies) to the CSC Field Office-in-Charge',0,0,'L');
-    $pdf->Ln(2.5);
-    $pdf->Cell(18,5,'',0,0,'L');
-    $pdf->Cell(88.5,4.2,'together with the original CSC copy of appointments and supporting documents within 30th day of the succeeding month.',0,0,'L');
 
-    $pdf->Ln(5.5); 
-    $pdf->SetFont("Times", 'B', 6);
-    $pdf->Cell(-3.5,5,'',0,0,'L');
-    $pdf->Cell(18,4.2,'Pertinent data on appointment issued',0,0,'L');
+    $pdf->SetFont("Arial", 'BI', 6.5);
+    $pdf->SetXY(11,20.5);
+    $pdf->Cell(50,4,'CS Form No. 2',0,0,'L');
+    $pdf->SetFont("Arial", 'I', 5.5);
+    $pdf->SetXY(11,24.3);
+    $pdf->Cell(50,4,'Revised 2025',0,0,'L');
+    $pdf->Rect(206,23,127,3.8);
+    $pdf->SetFont("Arial", 'I', 6.5);
+    $pdf->SetXY(206,23);
+    $pdf->Cell(127,3.8,'For Use of Accredited Agencies Only',0,0,'C');
+    $pdf->SetFont("Arial", 'B', 9);
+    $pdf->SetXY(0,28.5);
+    $pdf->Cell(355.6,4.2,'REPORT ON APPOINTMENTS ISSUED (RAI)',0,0,'C');
+    $pdf->SetFont("Arial", 'I', 6.5);
+    $pdf->SetXY(134,32.5);
+    $pdf->Cell(21,4.2,'For the month of',0,0,'L');
+    $pdf->Line(155,35.8,208,35.8);
 
-
-    // $pdf->Image($this->serverUrl() .'/assets/img/form2.png',0,0,290 ,230);
-    $pdf->SetFont("Times", '', 6);
-    $pdf->SetMargins(8,10,10);
-    $pdf->Ln(5);
-    $pdf->Cell(5,3,'','TLR',0,'C');
-    $pdf->Cell(14,3,'','LTR',0,'C');
-    $pdf->SetFont("Times", 'B', 6);
-    $pdf->Cell(85,3,'NAME OF APPOINTEE/S','LBTR',0,'C');
-    $pdf->SetFont("Times", '', 6);
-    $pdf->Cell(20,3,'POSITION','LTR',0,'C');
-    $pdf->Cell(22,3,'','LTR',0,'C');
-    $pdf->Cell(13,3,'','LTR',0,'C');
-    $pdf->Cell(15,3,'','LTR',0,'C');
-    $pdf->Cell(18,3,'','LTR',0,'C');
-    $pdf->Cell(28,3,'','LTR',0,'C');
-    $pdf->Cell(18,3,'','LTR',0,'C');
-    $pdf->Cell(38,3,'PUBLICATION','LTBR',0,'C');
-    $pdf->Cell(45,3,'CSC ACTION','LBTR',0,'C');
-    $pdf->Cell(20,3,'','LTR',0,'C');
-    $pdf->Ln(3);
-    $pdf->Cell(5,3,'','LR',0,'C');
-    $pdf->Cell(14,3,'','LR',0,'C');
-    $pdf->Cell(25,3,'','LR',0,'C');
-    $pdf->Cell(25,3,'','LR',0,'C');
-    $pdf->Cell(10,3,'','LR',0,'C');
-    $pdf->Cell(25,3,'','LR',0,'C');
-    $pdf->Cell(20,3,'TITLE','LR',0,'C');
-    $pdf->Cell(22,3,'','LR',0,'C');
-    $pdf->Cell(13,3,'SALARY/','LR',0,'C');
-    $pdf->Cell(15,3,'','LR',0,'C');
-    $pdf->Cell(18,3,'','LR',0,'C');
-    $pdf->Cell(28,3,'PERIOD OF EMPLOYMENT','LR',0,'C');
-    $pdf->Cell(18,3,'','LR',0,'C');
-    $pdf->Cell(18,3,'DATE','LR',0,'C');
-    $pdf->Cell(20,3,'MODE','LR',0,'C');
-    $pdf->Cell(15,3,'','LR',0,'C');
-    $pdf->Cell(15,3,'','LR',0,'C');
-    $pdf->Cell(15,3,'','LR',0,'C');
-    $pdf->Cell(20,3,'','LR',0,'C');
-    $pdf->Ln(3);
-    $pdf->Cell(5,3,'','LR',0,'C');
-    $pdf->Cell(14,3,'Date Issued/','LR',0,'C');
-    $pdf->Cell(25,3,'','LR',0,'C');
-    $pdf->Cell(25,3,'','LR',0,'C');
-    $pdf->Cell(10,3,'Name','LR',0,'C');
-    $pdf->Cell(25,3,'Middle','LR',0,'C');
-    $pdf->Cell(20,3,'(Indicate','LR',0,'C');
-    $pdf->Cell(22,3,'','LR',0,'C');
-    $pdf->Cell(13,3,'JOB/','LR',0,'C');
-    $pdf->Cell(15,3,'SALARY','LR',0,'C');
-    $pdf->Cell(18,3,'EMPLOYMENT','LR',0,'C');
-    $pdf->Cell(28,3,'(for Temporary, Casual/','LR',0,'C');
-    $pdf->Cell(18,3,'NATURE OF','LR',0,'C');
-    $pdf->Cell(18,3,'indicate period','LR',0,'C');
-    $pdf->Cell(20,3,'(CSC Bulletin of','LR',0,'C');
-    $pdf->Cell(15,3,'V-Validated','LR',0,'C');
-    $pdf->Cell(15,3,'Date','LR',0,'C');
-    $pdf->Cell(15,3,'Date of','LR',0,'C');
-    $pdf->Cell(20,3,'Agency','LR',0,'C');
-    $pdf->Ln(3);
-    $pdf->Cell(5,3,'','LR',0,'C');
-    $pdf->Cell(14,3,'Effectivity','LR',0,'C');
-    $pdf->Cell(25,3,'Last Name','LR',0,'C');
-    $pdf->Cell(25,3,'First Name','LR',0,'C');
-    $pdf->Cell(10,3,'Extension','LR',0,'C');
-    $pdf->Cell(25,3,'Name','LR',0,'C');
-    $pdf->Cell(20,3,'parenthetical','LR',0,'C');
-    $pdf->Cell(22,3,'ITEM NO.','LR',0,'C');
-    $pdf->Cell(13,3,'PAY','LR',0,'C');
-    $pdf->Cell(15,3,'RATE','LR',0,'C');
-    $pdf->Cell(18,3,'STATUS','LR',0,'C');
-    $pdf->Cell(28,3,'Contratual Appointments)','LR',0,'C');
-    $pdf->Cell(18,3,'APPOINTMENT','LR',0,'C');
-    $pdf->Cell(18,3,'of publication','LR',0,'C');
-    $pdf->Cell(20,3,'Vacant Positions,','LR',0,'C');
-    $pdf->Cell(15,3,'INV','LR',0,'C');
-    $pdf->Cell(15,3,'of','LR',0,'C');
-    $pdf->Cell(15,3,'Release','LR',0,'C');
-    $pdf->Cell(20,3,'Receiving','LR',0,'C');
-    $pdf->Ln(3);
-    $pdf->Cell(5,3,'','LR',0,'C');
-    $pdf->Cell(14,3,'(mm/dd/yyyy)','LR',0,'C');
-    $pdf->Cell(25,3,'','LR',0,'C');
-    $pdf->Cell(25,3,'','LR',0,'C');
-    $pdf->Cell(10,3,'(Jr/III)','LR',0,'C');
-    $pdf->Cell(25,3,'','LR',0,'C');
-    $pdf->Cell(20,3,'title if','LR',0,'C');
-    $pdf->Cell(22,3,'','LR',0,'C');
-    $pdf->Cell(13,3,'GRADE','LR',0,'C');
+    $useBoxY = 39.5;
+    $pdf->SetFillColor(210,210,210);
+    $pdf->Rect(225,$useBoxY,107.5,3.2,'F');
+    $pdf->SetFillColor(0,0,0);
+    $pdf->Rect(225,$useBoxY,107.5,14.5);
+    $pdf->SetFont("Arial", 'I', 6);
+    $pdf->SetXY(226,$useBoxY);
+    $pdf->Cell(105.5,3.2,"For CSC RO/FO's Use:",0,0,'L');
+    $pdf->SetXY(226,$useBoxY + 3.2);
+    $pdf->Cell(105.5,4,'Date Received:',0,0,'L');
+    $agencyY = 46.7;
+    $pdf->SetFont("Arial", 'B', 8);
+    $pdf->SetXY(14,$agencyY);
+    $pdf->Cell(18,4.2,'AGENCY:',0,0,'L');
+    if (!empty($office_name)) {
+      $pdf->SetFont("Arial", '', 6.5);
+      $pdf->SetXY(32,$agencyY);
+      $pdf->CellFitScale(66,4.2,strtoupper($office_name),0,0,'L');
+    } else {
+      $pdf->Line(32,$agencyY + 3,98,$agencyY + 3);
+    }
+    $pdf->SetFont("Arial", '', 6.5);
+    $pdf->SetXY(118,$agencyY);
+    $pdf->Cell(64,4.2,'CSC Resolution No:',0,0,'L');
+    $pdf->Line(141,$agencyY + 3,173,$agencyY + 3);
+    $instructionsY = 52;
     $pdf->SetFont("Arial", 'B', 6);
-    $pdf->Cell(15,3,'(MONTHLY)','LR',0,'C');
-    $pdf->SetFont("Times", '', 6);
-    $pdf->Cell(18,3,'','LR',0,'C');
-    $pdf->Cell(28,3,'(mm/dd/yyyy to mm/dd/yyyy)','LR',0,'C');
-    $pdf->Cell(18,3,'','LR',0,'C');
-    $pdf->Cell(18,3,'(mm/dd/yyyy to','LR',0,'C');
-    $pdf->SetFont("Times", 'B', 6);
-    $pdf->Cell(20,3,'Agency Website,','LR',0,'C');
+    $pdf->SetXY(11,$instructionsY);
+    $pdf->Cell(20,4.2,'INSTRUCTIONS:',0,0,'L');
     $pdf->SetFont("Arial", '', 6);
-    $pdf->Cell(15,3,'Invalidated','LR',0,'C');
-    $pdf->Cell(15,3,'Action','LR',0,'C');
-    $pdf->Cell(15,3,'(mm/dd/yyyy)','LR',0,'C');
-    $pdf->Cell(20,3,'Officer','LR',0,'C');
-    $pdf->Ln(3);
-    $pdf->Cell(5,3,'','LR',0,'C');
-    $pdf->Cell(14,3,'','LR',0,'C');
-    $pdf->Cell(25,3,'','LR',0,'C');
-    $pdf->Cell(25,3,'','LR',0,'C');
-    $pdf->Cell(10,3,'','LR',0,'C');
-    $pdf->Cell(25,3,'','LR',0,'C');
-    $pdf->Cell(20,3,'applicable)','LR',0,'C');
-    $pdf->Cell(22,3,'','LR',0,'C');
-    $pdf->Cell(13,3,'','LR',0,'C');
-    $pdf->Cell(15,3,'','LR',0,'C');
-    $pdf->Cell(18,3,'','LR',0,'C');
-    $pdf->Cell(28,3,'','LR',0,'C');
-    $pdf->Cell(18,3,'','LR',0,'C');
-    $pdf->Cell(18,3,'mm/dd/yyyy)','LR',0,'C');
-    $pdf->SetFont("Times", 'B', 6);
-    $pdf->Cell(20,3,'Newspaper, etc)','LR',0,'C');
-    $pdf->Cell(15,3,'N-Noted','LR',0,'C');
-    $pdf->SetFont("Times", '', 6);
-    $pdf->Cell(15,3,'(mm/dd/yyyy)','LR',0,'C');
-    $pdf->Cell(15,3,'','LR',0,'C');
-    $pdf->Cell(20,3,'','LR',0,'C');
-    $pdf->Ln(3);
-    $pdf->Cell(5,3,'','LBR',0,'C');
-    $pdf->Cell(14,3,'','LBR',0,'C');
-    $pdf->Cell(25,3,'','LBR',0,'C');
-    $pdf->Cell(25,3,'','LBR',0,'C');
-    $pdf->Cell(10,3,'','LBR',0,'C');
-    $pdf->Cell(25,3,'','LBR',0,'C');
-    $pdf->Cell(20,3,'','LBR',0,'C');
-    $pdf->Cell(22,3,'','LBR',0,'C');
-    $pdf->Cell(13,3,'','LBR',0,'C');
-    $pdf->Cell(15,3,'','LBR',0,'C');
-    $pdf->Cell(18,3,'','LBR',0,'C');
-    $pdf->Cell(28,3,'','LBR',0,'C');
-    $pdf->Cell(18,3,'','LBR',0,'C');
-    $pdf->Cell(18,3,'','LBR',0,'C');
-    $pdf->Cell(20,3,'','LBR',0,'C');
-    $pdf->Cell(15,3,'','LBR',0,'C');
-    $pdf->Cell(15,3,'','LBR',0,'C');
-    $pdf->Cell(15,3,'','LBR',0,'C');
-    $pdf->Cell(20,3,'','LBR',0,'C');
-    $pdf->Ln(3);
-    $pdf->Cell(5,3,'','LBTR',0,'C');
-    $pdf->Cell(14,3,'(1)','LBTR',0,'C');
-    $pdf->Cell(85,3,'(2)','LBTR',0,'C');
-    $pdf->Cell(20,3,'(3)','LBTR',0,'C');
-    $pdf->Cell(22,3,'(4)','LBTR',0,'C');
-    $pdf->Cell(13,3,'(5)','LBTR',0,'C');
-    $pdf->Cell(15,3,'(6)','LBTR',0,'C');
-    $pdf->Cell(18,3,'(7)','LBTR',0,'C');
-    $pdf->Cell(28,3,'(8)','LBTR',0,'C');
-    $pdf->Cell(18,3,'(9)','LBTR',0,'C');
-    $pdf->Cell(18,3,'(10)','LTBR',0,'C');
-    $pdf->Cell(20,3,'(11)','LBTR',0,'C');
-    $pdf->Cell(15,3,'(12)','LTBR',0,'C');
-    $pdf->Cell(15,3,'(13)','LBTR',0,'C');
-    $pdf->Cell(15,3,'(14)','LBTR',0,'C');
-    $pdf->Cell(20,3,'(15)','LBTR',0,'C');
+    $instructionLines = array(
+      '(1) Fill out the data needed in the form completely and accurately.',
+      '(2) Do not abbreviate entries in the form.',
+      '(3) Accomplish the Checklist of Common Requirements and sign the certification.',
+      '(4) Submit the duly accomplished form in electronic and printed copy (2 copies) to the CSC Field Office',
+      'together with the original CSC copy of appointments and supporting documents within the 30th day of the succeeding month.'
+    );
+    foreach ($instructionLines as $index => $instruction) {
+      $pdf->SetXY(32,$instructionsY + ($index * 2.2));
+      $pdf->Cell(310,4.2,$instruction,0,0,'L');
+    }
+
+    $labelY = 65.4;
+    $pdf->SetFont("Arial", 'B', 6);
+    $pdf->SetXY(11,$labelY);
+    $pdf->Cell(100,4.2,'Pertinent data on appointment/s issued',0,0,'L');
 
 
-    $pdf->Ln(3);
+    $pdf->SetMargins(10,10,10);
+    $pdf->SetFont("Arial", '', 6);
+    $rowNumberWidth = 6.2;
+    $columnWidths = array($rowNumberWidth,16.4,20.3,19,12.5,14.7,17.9,12.1,13.1,13.6,18.5,32.5,19.4,16.6,18.5,18.1,15.7,19.4,19.2);
+    $tableX = 10.4;
+    $tableY = 68.8;
+    $groupHeight = 2.9;
+    $headerHeight = 17.7;
+    $totalHeaderHeight = $groupHeight + $headerHeight;
+    $drawHeaderCell = function($x, $y, $width, $height, $label, $style) use ($pdf) {
+      $pdf->Rect($x,$y,$width,$height);
+      if ($label !== '') {
+        $pdf->SetFont("Arial",$style,6);
+        $lineHeight = 2.55;
+        $textHeight = $pdf->NbLines($width - 1,$label) * $lineHeight;
+        $pdf->SetXY($x + 0.5,$y + max(0,($height - $textHeight) / 2));
+        $pdf->MultiCell($width - 1,$lineHeight,$label,0,'C');
+      }
+    };
+    $nameWidths = array(20.3,19,12.5,14.7);
+    $nameLabels = array('Last Name','First Name',"Name\nExtension\n(Jr./III)","Middle\nName");
+    $singleWidths = array(17.9,12.1,13.1,13.6,18.5,32.5,19.4);
+    $singleLabels = array(
+      "POSITION TITLE\n(Indicate parenthetical title if applicable)",
+      "ITEM\nNO.",
+      "SALARY/JOB\nPAY GRADE",
+      "SALARY RATE\n(Monthly)",
+      "EMPLOYMENT\nSTATUS",
+      "PERIOD OF EMPLOYMENT\n(For Temporary, Casual/Contractual Appointments)\n(mm/dd/yyyy to mm/dd/yyyy)",
+      "NATURE OF\nAPPOINTMENT"
+    );
+    $cscLabels = array(
+      "Appointment\nIdentification No.",
+      "V-Validated\nINV-Invalidated",
+      "Date of Action\n(mm/dd/yyyy)",
+      "Date of Release\n(mm/dd/yyyy)"
+    );
+    $cscWidths = array(18.1,15.7,19.4,19.2);
+    $drawTableHeader = function($x,$y) use ($drawHeaderCell,$totalHeaderHeight,$groupHeight,$headerHeight,$nameWidths,$nameLabels,$singleWidths,$singleLabels,$cscWidths,$cscLabels,$rowNumberWidth) {
+      $drawHeaderCell($x,$y,$rowNumberWidth,$totalHeaderHeight,'','');
+      $x += $rowNumberWidth;
+      $drawHeaderCell($x,$y,16.4,$totalHeaderHeight,"Date Issued/\nEffectivity\n(mm/dd/yyyy)",'');
+      $x += 16.4;
+      $drawHeaderCell($x,$y,66.5,$groupHeight,'NAME OF APPOINTEE/S','B');
+      foreach ($nameWidths as $index => $width) {
+        $drawHeaderCell($x,$y + $groupHeight,$width,$headerHeight,$nameLabels[$index],'');
+        $x += $width;
+      }
+      foreach ($singleWidths as $index => $width) {
+        $drawHeaderCell($x,$y,$width,$totalHeaderHeight,$singleLabels[$index],'');
+        $x += $width;
+      }
+      $drawHeaderCell($x,$y,35.1,$groupHeight,'PUBLICATION','B');
+      $drawHeaderCell($x,$y + $groupHeight,16.6,$headerHeight,"DATE\n(Indicate period of publication)\n(mm/dd/yyyy to mm/dd/yyyy)",'');
+      $x += 16.6;
+      $drawHeaderCell($x,$y + $groupHeight,18.5,$headerHeight,"MODE\n(CSC Bulletin of Vacant Positions, Agency Website, Newspaper, etc.)",'');
+      $x += 18.5;
+      $drawHeaderCell($x,$y,72.4,$groupHeight,'CSC ACTION','B');
+      foreach ($cscWidths as $index => $width) {
+        $drawHeaderCell($x,$y + $groupHeight,$width,$headerHeight,$cscLabels[$index],'');
+        $x += $width;
+      }
+    };
+    $drawTableHeader($tableX,$tableY);
+    $rowLineHeight = 2.6;
+    $rowAlignments = array('C','C','L','L','C','L','L','C','C','R','C','C','C','C','C','C','C','C','C');
+    $getDataRowHeight = function($data) use ($pdf,$columnWidths,$rowLineHeight) {
+      $maxLines = 1;
+      foreach ($columnWidths as $index => $width) {
+        $value = isset($data[$index]) ? (string)$data[$index] : '';
+        if ($value !== '') {
+          $lineWidth = $index === 0 ? $width : $width - 0.8;
+          $maxLines = max($maxLines,$pdf->NbLines($lineWidth,$value));
+        }
+      }
+      return max($rowLineHeight,$maxLines * $rowLineHeight);
+    };
+    $drawDataRow = function($data) use ($pdf,$columnWidths,$rowAlignments,$tableX,$rowLineHeight,$getDataRowHeight) {
+      $rowY = $pdf->GetY();
+      $rowHeight = $getDataRowHeight($data);
+      $x = $tableX;
+      foreach ($columnWidths as $index => $width) {
+        $pdf->Rect($x,$rowY,$width,$rowHeight);
+        $value = isset($data[$index]) ? (string)$data[$index] : '';
+        if ($value !== '') {
+          if ($index === 0) {
+            $pdf->SetXY($x,$rowY);
+            $pdf->Cell($width,$rowHeight,$value,0,0,$rowAlignments[$index]);
+          } else {
+            $pdf->SetXY($x + 0.4,$rowY);
+            $pdf->MultiCell($width - 0.8,$rowLineHeight,$value,0,$rowAlignments[$index]);
+          }
+        }
+        $x += $width;
+      }
+      $pdf->SetXY($tableX,$rowY + $rowHeight);
+      return $rowHeight;
+    };
+    $drawCertificationBlock = function($certificationY) use ($pdf) {
+      $pdf->SetFont("Arial", '', 6.5);
+      $pdf->SetXY(11,$certificationY);
+      $pdf->Cell(75,4,'CERTIFICATION:',0,0,'L');
+      $pdf->SetXY(116,$certificationY);
+      $pdf->Cell(75,4,'CERTIFICATION:',0,0,'L');
+      $pdf->SetXY(225,$certificationY);
+      $pdf->Cell(75,4,'Post-Audited by:',0,0,'L');
+
+      $pdf->SetFont("Arial", '', 6);
+      $pdf->SetXY(11,$certificationY + 5.5);
+      $pdf->MultiCell(72,3,'This is to certify that the information contained in this report are true, correct and complete based on the Plantilla of Personnel and appointment/s issued.',0,'L');
+      $pdf->SetXY(116,$certificationY + 5.5);
+      $pdf->MultiCell(61,3,'This is to certify that the appointment/s issued is/are in accordance with existing Civil Service Law, rules, and regulations.',0,'L');
+
+      $signatureY = $certificationY + 22.1;
+      $pdf->Line(11,$signatureY,71,$signatureY);
+      $pdf->Line(116,$signatureY,173,$signatureY);
+      $pdf->Line(225,$signatureY,294,$signatureY);
+      $pdf->SetFont("Arial", '', 6);
+      $pdf->SetXY(11,$signatureY + 1);
+      $pdf->Cell(60,4,'HRMO',0,0,'C');
+      $pdf->SetXY(116,$signatureY + 1);
+      $pdf->Cell(57,4,'Agency Head or Authorized Official',0,0,'C');
+      $pdf->SetXY(225,$signatureY + 1);
+      $pdf->Cell(69,4,'CSC Official',0,0,'C');
+
+      $remarksY = $certificationY + 28.5;
+      $pdf->SetFont("Arial", 'I', 6);
+      $pdf->SetXY(11,$remarksY);
+      $pdf->Cell(100,3,'For CSC Use Only:',0,0,'L');
+      $remarksTop = $certificationY + 32.8;
+      for ($row = 0; $row < 4; $row++) {
+        $rowY = $remarksTop + ($row * 2.3);
+        $pdf->Rect(10.4,$rowY,322.2,2.3);
+        if ($row === 0) {
+          $pdf->SetXY(10.4,$rowY);
+          $pdf->Cell(322.2,2.3,'REMARKS/COMMENTS/RECOMMENDATIONS (e.g. Reasons for Invalidation):',0,0,'L');
+        }
+      }
+    };
+    $pdf->SetXY($tableX,$tableY + $totalHeaderHeight);
     $pdf->SetFont("Arial", '', 5.5);
-    $pdf->SetWidths(array(5,14,25,25,10,25,20,22,13,15,18,28,18,18,20,15,15,15,20));
-    $pdf->SetAligns(array('L','L','L','L','L','L','L','L','C','R','C','C','C','L','L','L','C','C','C'));
 
-    if(!empty($tmpData)){
-
-      $count = 15;
-
-      foreach ($tmpData as $key => $data){
-
-        $position_name = preg_replace('/\b(\w)|./', '$1', $data['Report']['position_name']);
-
-        $tmp = array(
-
-          'id'                    => $data['Report']['id'],
-
-          'ref_no'                => $data['Report']['ref_no'],
-
-          'item_number'           => $data['Report']['item_number'],
-
-          'employee_name'         => $data['Report']['employee_name'],
-
-          'firstName'             => $data['Report']['firstName'],
-
-          'lastName'              => $data['Report']['lastName'],
-
-          'middleName'            => $data['Report']['middleName'],
-
-          'extension'             => $data['Report']['extension'],
-
-          'position_salaryGrade'  => $data['Report']['salary_grade'],
-
-          'office_name'           => $data['Report']['office_name'],
-
-          'authorized'            => $data['Report']['authorized'],
-
-          'actual'                => $data['Report']['actual'],
-
-          'type'                  => $data['Report']['type'],
-
-          'code'                  => $data['Report']['code'],
-
-          'step'                  => $data['Report']['step'],
-
-          'level'                 => $data['Report']['level'],
-
-          'attribution'           => $data['Report']['attribution'],
-
-          'gender'                => $data['Report']['gender'],
-
-          'tin'                   => $data['Report']['tin'],
-
-          'status'                => $data['Report']['status'],
-
-          'eligibility'           => $data['Report']['eligibility'],
-
-          'position_name'         => $position_name,
-
-          'item_number'           => $data['Report']['item_number'],
-
-          'salary'                => $data['Report']['salary'],
-
-          'employee_status'       => $data['Report']['employee_statuses'],
-
-          'appointment_status'    => $data['Report']['appointment_status'],
-
-          'appointment_nature'    => $data['Report']['appointment_nature'],
-
-          'date_appointment'      => fdate($data['Report']['date_appointment'],'m/d/Y'),
-
-          'date_promotion'        => fdate($data['Report']['date_promotion'],'m/d/Y'),
-
-          'birth_date'            => fdate($data['Report']['date_of_birth'],'m/d/Y'),
-
-        );
-
-        // if($count > 0){
-
-        //   $count --;
-
-        // }else{
-
-        //   $count = 15;
-          
-        //   $pdf->AddPage("L", "Letter", 0);
-        //   $pdf->Image($this->serverUrl() .'/assets/img/form2.png',0,0,290 ,230);
-          
-        //   $pdf->Ln(80);
-        //   $pdf->SetFont("Arial", '', 5.5);
-        //   $pdf->SetWidths(array(1,14.5,57,15,10,11,11.5,16.5,27,17,14,16,14,14,14,12));
-        //   $pdf->SetAligns(array('L','L','L','L','L','L','L','L','L','L','L','L','L','L','L','L',));
-
-        // }
-
-        $pdf->RowLegal(array(
-
-          $key + 1,
-
-          $tmp['date_appointment'],
-
-          strtoupper($tmp['lastName']),
-
-          strtoupper($tmp['firstName']),
-
-          strtoupper($tmp['extension']),
-
-          strtoupper($tmp['middleName']),
-
-          strtoupper($tmp['position_name']),
-
-          strtoupper($tmp['item_number']),
-
-          strtoupper($tmp['position_salaryGrade']),
-
-          fnumber($tmp['salary'],2),
-
-          // strtoupper($tmp['employee_status']),
-
-          strtoupper($tmp['appointment_status']),
-
-          '',
-
-          strtoupper($tmp['appointment_nature']),
-
-          '',
-
-          '',
-
-          '',
-
-          '',
-
-          '',
-
-          ''
-
-        ));
-
+    $appointmentRows = array();
+    foreach ($tmpData as $data) {
+      $periodOfEmployment = !empty($data['Report']['date_from']) && !empty($data['Report']['date_to'])
+        ? fdate($data['Report']['date_from'],'m/d/Y').' to '.fdate($data['Report']['date_to'],'m/d/Y')
+        : '';
+      $appointmentRows[] = array(
+        count($appointmentRows) + 1,
+        fdate($data['Report']['date_appointment'],'m/d/Y'),
+        strtoupper($data['Report']['lastName']),
+        strtoupper($data['Report']['firstName']),
+        strtoupper($data['Report']['extension']),
+        strtoupper($data['Report']['middleName']),
+        strtoupper($data['Report']['position_name']),
+        strtoupper($data['Report']['item_number']),
+        strtoupper($data['Report']['salary_grade']),
+        fnumber($data['Report']['salary'],2),
+        strtoupper($data['Report']['status']),
+        strtoupper($periodOfEmployment),
+        strtoupper($data['Report']['appointment_nature']),
+        '',
+        '',
+        strtoupper($data['Report']['ref_no']),
+        '',
+        '',
+        ''
+      );
+    }
+
+    $appointmentCount = count($appointmentRows);
+    $rowHeights = array();
+    foreach ($appointmentRows as $row) {
+      $rowHeights[] = $getDataRowHeight($row);
+    }
+
+    $firstPageBodyY = $tableY + $totalHeaderHeight;
+    $firstPageCertificationCapacity = 205.9 - 42.2 - 4.7 - $firstPageBodyY;
+    $firstPageFullCapacity = 205.9 - $firstPageBodyY;
+    $totalAppointmentHeight = 0;
+    foreach ($rowHeights as $height) {
+      $totalAppointmentHeight += $height;
+    }
+    $firstPageMaxHeight = $totalAppointmentHeight <= $firstPageCertificationCapacity
+      ? $firstPageCertificationCapacity
+      : $firstPageFullCapacity;
+    $firstPageRows = array();
+    $firstPageHeight = 0;
+    foreach ($appointmentRows as $index => $row) {
+      if ($firstPageHeight + $rowHeights[$index] > $firstPageMaxHeight) {
+        break;
+      }
+      $firstPageRows[] = $row;
+      $firstPageHeight += $rowHeights[$index];
+    }
+    $firstPageRowCount = count($firstPageRows);
+    if ($firstPageRowCount === $appointmentCount && $firstPageHeight > $firstPageCertificationCapacity) {
+      while ($firstPageRowCount > 0 && $firstPageHeight > $firstPageCertificationCapacity) {
+        $firstPageRowCount--;
+        $firstPageHeight -= $rowHeights[$firstPageRowCount];
+      }
+      $firstPageRows = array_slice($appointmentRows,0,$firstPageRowCount);
+    }
+    $continuationItems = array();
+    for ($index = $firstPageRowCount; $index < $appointmentCount; $index++) {
+      $continuationItems[] = array(
+        'row' => $appointmentRows[$index],
+        'height' => $rowHeights[$index]
+      );
+    }
+
+    if (count($continuationItems) === 0) {
+      while (count($firstPageRows) < 10 && $firstPageHeight + $rowLineHeight <= $firstPageMaxHeight) {
+        $blankRow = array_fill(0,count($columnWidths),'');
+        $blankRow[0] = count($firstPageRows) + 1;
+        $firstPageRows[] = $blankRow;
+        $firstPageHeight += $rowLineHeight;
+      }
+    }
+
+    $continuationPages = array();
+    $continuationBodyCapacity = 215.9 - 11.9 - 41.6;
+    $finalBodyCapacity = 215.9 - 5 - 4 - 42.5 - 4.7 - 41.6;
+    $sumItemHeights = function($items) {
+      $height = 0;
+      foreach ($items as $item) {
+        $height += $item['height'];
+      }
+      return $height;
+    };
+    $remainingHeight = $sumItemHeights($continuationItems);
+    $continuationPageCount = 1;
+    while ($remainingHeight > $finalBodyCapacity + (($continuationPageCount - 1) * $continuationBodyCapacity)) {
+      $continuationPageCount++;
+    }
+    for ($pageIndex = 0; $pageIndex < $continuationPageCount - 1; $pageIndex++) {
+      $pagesRemaining = $continuationPageCount - $pageIndex;
+      $pagesAfter = $pagesRemaining - 1;
+      $capacityAfter = (($pagesAfter - 1) * $continuationBodyCapacity) + $finalBodyCapacity;
+      $minimumPageHeight = max(0,$remainingHeight - $capacityAfter);
+      $targetPageHeight = max($remainingHeight / $pagesRemaining,$minimumPageHeight);
+      $pageItems = array();
+      $pageHeight = 0;
+      while (count($continuationItems) > $pagesAfter
+        && $pageHeight < $targetPageHeight
+        && $pageHeight + $continuationItems[0]['height'] <= $continuationBodyCapacity) {
+        $item = array_shift($continuationItems);
+        $pageItems[] = $item;
+        $pageHeight += $item['height'];
+      }
+      if (count($pageItems) === 0) {
+        $item = array_shift($continuationItems);
+        $pageItems[] = $item;
+        $pageHeight += $item['height'];
+      }
+      $continuationPages[] = $pageItems;
+      $remainingHeight -= $pageHeight;
+    }
+    if (count($continuationItems) > 0) {
+      $continuationPages[] = $continuationItems;
+      if ($sumItemHeights($continuationItems) > $finalBodyCapacity) {
+        $continuationPages[] = array();
+      }
+    } elseif (count($continuationPages) > 0 && $sumItemHeights($continuationPages[count($continuationPages) - 1]) > $finalBodyCapacity) {
+      $continuationPages[] = array();
+    }
+
+    $continuationPageCount = count($continuationPages);
+    $totalPages = 2 + $continuationPageCount;
+    $pdf->SetXY($tableX,$tableY + $totalHeaderHeight);
+    $pdf->SetFont("Arial", '', 5.5);
+    foreach ($firstPageRows as $row) {
+      $drawDataRow($row);
+    }
+
+    if ($continuationPageCount === 0) {
+      $drawCertificationBlock(max(120.2,$pdf->GetY() + 4.7));
+    } else {
+      $pdf->SetFont("Arial", 'I', 6);
+      $continuationNoticeY = $pdf->GetY() + 4.7;
+      if ($continuationNoticeY + 4 <= 215.9) {
+        $pdf->SetXY(10.4,$continuationNoticeY);
+        $pdf->Cell(322.2,4,'CONTINUED ON NEXT PAGE',0,0,'R');
       }
 
-    }else{
+      for ($pageIndex = 0; $pageIndex < $continuationPageCount; $pageIndex++) {
+        $pageItems = $continuationPages[$pageIndex];
+        $pdf->AddPage("L", "Legal", 0);
+        $continuationY = 21;
+        $drawTableHeader($tableX,$continuationY);
+        $pdf->SetXY($tableX,$continuationY + $totalHeaderHeight);
+        $pdf->SetFont("Arial", '', 5.5);
+        foreach ($pageItems as $item) {
+          $drawDataRow($item['row']);
+        }
 
-      $pdf->Cell(341,5,'No data available.',1,1,'C');
-
+        $isLastContinuationPage = $pageIndex === ($continuationPageCount - 1);
+        if ($isLastContinuationPage) {
+          $certificationY = max(120.2,$pdf->GetY() + 4.7);
+          $drawCertificationBlock($certificationY);
+          $footerY = max(180.4,$certificationY + 42.5);
+        } else {
+          $footerY = 207;
+        }
+        $pdf->SetFont("Arial", 'I', 6.5);
+        $pdf->SetXY(302,$footerY);
+        $pdf->Cell(36,4,'Page '.($pageIndex + 2).' of '.$totalPages,0,0,'R');
+      }
     }
-    $pdf->SetMargins(10,10,10);
-    $pdf->Ln(10);
-    $pdf->SetFont("Times", '', 6.5);
-    $pdf->Cell(-3.5,5,'',0,0,'L');
-    $pdf->Cell(125,4.2,'CERTIFICATION:',0,0,'L');
-    $pdf->Cell(115,4.2,'CERTIFICATION:',0,0,'L');
-    $pdf->Cell(18,4.2,'Post-Audited by:',0,0,'L');
-    $pdf->Ln(8);
-    $pdf->Cell(3,5,'',0,0,'L');
-    $pdf->Cell(124,4.2,'This is to certify that the information contained in this',0,0,'L');
-    $pdf->Cell(10,4.2,'This is to certify that the appointment/s issued',0,0,'L');
-    $pdf->Ln(3.5);
-    $pdf->Cell(-3.5,5,'',0,0,'L');
-    $pdf->Cell(125,4.2,'report are true, correct and complete based on the Plantilla',0,0,'L');
-    $pdf->Cell(0,4.2,'is are in accordance with existing Civil Service Law,',0,0,'L');
-    $pdf->Ln(3.5);
-    $pdf->Cell(-3.5,5,'',0,0,'L');
-    $pdf->Cell(125,4.2,'of Personnel and appointment/s issued.',0,0,'L');
-    $pdf->Cell(0,4.2,'rules and regulations.',0,0,'L');
 
-    $pdf->Ln(10);
-    $pdf->Line(8,$pdf->getY() + 3,68,$pdf->getY() + 3);
-    $pdf->Line(133,$pdf->getY() + 3,185,$pdf->getY() + 3);
-    $pdf->Line(248,$pdf->getY() + 3,300,$pdf->getY() + 3);
-    $pdf->Ln(3);
-    $pdf->Cell(23,4.5,'',0,0,'L');
-    $pdf->Cell(108,4.5,'HRMO',0,0,'L');
-    $pdf->Cell(125,4.5,'Agency Head or Authorized Official',0,0,'L');
-    $pdf->Cell(50,4.5,'CSC Official',0,0,'L');
 
-    $pdf->Ln(10);
-    $pdf->SetFont("Times", 'I', 6.5);
-    $pdf->Cell(-3.5,5,'',0,0,'L');
-    $pdf->Cell(108,4.5,'For CSC Use Only:',0,0,'L');
-    $pdf->Ln(3.5);
-    $pdf->Cell(-3.5,3.5,'',0,0,'L');
-    $pdf->Cell(234.5,3.5,'REMARKS/COMMENTS/RECOMMENDATION(e.g. Reasons for Invalidation):','LTB',0,'L');
-    $pdf->Cell(108,3.5,'','TRB',0,'L');
-    $pdf->Ln(3.5);
-    $pdf->Cell(-3.5,5,'',0,0,'L');
-    $pdf->Cell(234.5,3.5,'','LTB',0,'L');
-    $pdf->Cell(108,3.5,'','TRB',0,'L');
-    $pdf->Ln(3.5);
-    $pdf->Cell(-3.5,5,'',0,0,'L');
-    $pdf->Cell(234.5,3.5,'','LTB',0,'L');
-    $pdf->Cell(108,3.5,'','TRB',0,'L');
-    $pdf->Ln(3.5);
-    $pdf->Cell(-3.5,5,'',0,0,'L');
-    $pdf->Cell(234.5,3.5,'','LTB',0,'L');
-    $pdf->Cell(108,3.5,'','TRB',0,'L');
+    $pdf->AddPage("L", "Legal", 0);
+    $pdf->SetXY(17,21);
+    $pdf->SetFont("Arial", 'B', 14);
+    $pdf->Cell(133,7,'CHECKLIST OF COMMON REQUIREMENTS',1,0,'C');
+    $pdf->Cell(94,7,'HRMO',1,0,'C');
+    $pdf->Cell(94,7,'CSC FO',1,1,'C');
+    $pdf->SetFont("Arial", '', 7.5);
+    $pdf->SetXY(17,28);
+    $pdf->Cell(321,5.5,"Instructions: Put a check if the requirements are complete. If incomplete, use the space provided to indicate the name of appointee and the lacking requirement/s.",1,0,'C');
 
+    $checklist = array(
+      'APPOINTMENT FORM (CS Form No. 33-B, Revised 2025) - Certified True Copy of appointment form',
+      'PLANTILLA OF CASUAL APPOINTMENT (CS Form No. 34-B, Revised 2025) - Certified True Copy for CSC',
+      'PERSONAL DATA SHEET (CS Form No. 212, Revised 2025)',
+      "PROOF OF ELIGIBILITY - Report of rating/license/certificate of admission to the Bar/certificate of eligibility/ eligibility card (original copy, authenticated copy, certified true copy, photocopy, scanned copy, or site/screen capture of eligibility using CSC's CSEVS, PRC's LERIS, or SC's Lawyer's List)",
+      'POSITION DESCRIPTION FORM (DBM-CSC Form No. 1, Revised 2017)',
+      'PANUNUMPA SA KATUNGKULAN (SS Porma Blg. 32, Narebisa 2025)',
+      'CERTIFICATE OF ASSUMPTION TO DUTY (CS Form No. 4, Revised 2025)'
+    );
+    $checklistY = 33.5;
+    foreach ($checklist as $index => $requirement) {
+      $rowY = $checklistY + ($index * 16.1);
+      $pdf->Rect(17,$rowY,7,16.1);
+      $pdf->Rect(24,$rowY,126,16.1);
+      $pdf->Rect(150,$rowY,94,16.1);
+      $pdf->Rect(244,$rowY,94,16.1);
+      $pdf->SetFont("Arial", '', 7.5);
+      $pdf->SetXY(17,$rowY + 5);
+      $pdf->Cell(7,5,$index + 1,0,0,'C');
+      $pdf->SetFont("Arial", 'I', 7);
+      $pdf->SetXY(25,$rowY + 1);
+      $pdf->MultiCell(124,3,$requirement,0,'L');
+    }
+
+    $certificationY = $checklistY + (count($checklist) * 16.1);
+    $pdf->Rect(150,$certificationY,94,32.7);
+    $pdf->Rect(244,$certificationY,94,32.7);
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->SetXY(156,$certificationY + 1);
+    $pdf->MultiCell(82,3.2,'This is to certify that I have checked the veracity, authenticity, and completeness of all the requirements in support of the appointments attached herein.',0,'L');
+    $pdf->SetXY(250,$certificationY + 1);
+    $pdf->MultiCell(82,3.2,'This is to certify that I have checked all the requirements in support of the appointments attached herein and found these to be [  ] complete / [  ] lacking.',0,'L');
+    $signatureY = $certificationY + 28.4;
+    $pdf->Line(161,$signatureY,233,$signatureY);
+    $pdf->Line(255,$signatureY,327,$signatureY);
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->SetXY(150,$signatureY + 0.3);
+    $pdf->Cell(94,3,'HRMO',0,0,'C');
+    $pdf->SetXY(244,$signatureY + 0.3);
+    $pdf->Cell(94,3,'CSC FO Receiving Officer',0,0,'C');
+    $pdf->SetFont("Arial", 'I', 6.5);
+    $pdf->SetXY(302,180.4);
+    $pdf->Cell(36,4,'Page '.$totalPages.' of '.$totalPages,0,0,'R');
 
     $pdf->output();
     exit();
