@@ -32,6 +32,18 @@ function txtentities($html)
 class ConductPDF extends FPDF
 {
 
+  public $footerBool;
+  public $footerSystem;
+  public $footerCoe;
+  public $tableborder;
+  public $tdbegin;
+  public $tdwidth;
+  public $tdheight;
+  public $tdalign;
+  public $tdbgcolor;
+  public $oldx;
+  public $oldy;
+  public $fontlist;
 
   //Cell with horizontal scaling if text is too wide
   function CellFit($w, $h = 0, $txt = '', $border = 0, $ln = 0, $align = '', $fill = false, $link = '', $scale = false, $force = true)

@@ -611,6 +611,16 @@
             <!-- </ul>
               </li> -->
           <?php endif ?>
+          <?php if (hasAccess('dibar/index', $currentUser)): ?>
+            <li>
+              <a href="#/dibar">
+                <div class="menu-icon">
+                  <i class="fa fa-folder"></i>
+                </div>
+                <div> DIBAR </div>
+              </a>
+            </li>
+          <?php endif ?>
           <?php if (hasAccess('report/module', $currentUser)): ?>
             <li>
               <a href="javascript:void(0)" class="dropdown-toggle" data-toggle="dropdown">

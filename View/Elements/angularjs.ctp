@@ -278,6 +278,8 @@ $scripts = array(
 
   // REPORTS MODULE
 
+  'dibar',
+
   'reports',
 
   // SETTINGS MODULE

@@ -19654,159 +19654,355 @@ public function permanent() {
 
   public function generation_dibar($id = null){
 
-    $conditions = array();
-
-    $conditionsPrint = '';
-
-    $conditions['search'] = '';
-
+    $conditions = array('search' => '', 'date' => '');
     $month = date('F Y');
 
-    if(isset($this->request->query['search'])){
-
-      $search = $this->request->query['search'];
-
-      $search = strtolower($search);
-
-      $conditions['search'] = $search;
-
+    if (isset($this->request->query['search'])) {
+      $conditions['search'] = strtolower((string)$this->request->query['search']);
     }
-
-    $conditions['date'] = '';
 
     if (isset($this->request->query['date'])) {
-
-      $search_date = $this->request->query['date'];
-
-      $conditions['date'] = " AND DATE(Dibar.date) = '$search_date'"; 
-
-      $month = fdate($month,'F Y');
-
-    }  
-
-    //advance search
-
-    if (isset($this->request->query['startDate'])) {
-
-      $start = $this->request->query['startDate']; 
-
-      $end = $this->request->query['endDate'];
-
-      $conditions['date'] = " AND DATE(Dibar.date) >= '$start' AND DATE(Dibar.date) <= '$end'";
-
-      $month = fdate($start,'F Y');
-
+      $searchDate = $this->request->query['date'];
+      $conditions['date'] = " AND DATE(Dibar.date) = '$searchDate'";
+      $month = fdate($searchDate, 'F Y');
     }
 
-    $tmpData = $this->Dibar->query($this->Dibar->getAllDibar($conditions));
+    if (isset($this->request->query['startDate'])) {
+      $startDate = $this->request->query['startDate'];
+      $endDate = isset($this->request->query['endDate']) ? $this->request->query['endDate'] : $startDate;
+      $conditions['date'] = " AND DATE(Dibar.date) >= '$startDate' AND DATE(Dibar.date) <= '$endDate'";
+      $month = fdate($startDate, 'F Y');
+      if (fdate($endDate, 'F Y') !== $month) {
+        $month .= ' - ' . fdate($endDate, 'F Y');
+      }
+    }
+
+    $personalData = $this->Dibar->query($this->Dibar->getAllDibar($conditions));
+    $personalData = is_array($personalData) ? $personalData : array();
+    $dibarIds = array();
+    foreach ($personalData as $row) {
+      if (isset($row['Dibar']['id'])) {
+        $dibarIds[] = (int)$row['Dibar']['id'];
+      }
+    }
+
+    $decisionData = array();
+    if (!empty($dibarIds)) {
+      $this->loadModel('DibarDecision');
+      $decisionData = $this->DibarDecision->find('all', array(
+        'conditions' => array(
+          'DibarDecision.dibar_id' => $dibarIds,
+          'DibarDecision.visible' => true
+        ),
+        'order' => array(
+          'DibarDecision.dibar_id' => 'ASC',
+          'DibarDecision.id' => 'ASC'
+        ),
+        'recursive' => -1
+      ));
+    }
 
     require("wordwrap.php");
     $pdf = new ConductPDF();
-    $pdf->SetMargins(10,10,10);
-    $pdf->AddPage("L", "Legal", 0);
-    $pdf->SetFont("Arial", 'B', 12);
-    $pdf->Ln(5);
-    $pdf->Image($this->serverUrl() .'/assets/img/quezonlogo.png',60,10,25 ,25);
-    $pdf->Cell(0,5,'REPORT ON  DATABASE OF INDIVIDUALS BARRED FROM ENTERING SERVICE',0,1,'C');
-    $pdf->Cell(0,5,'AND TAKING CIVIL SERVICE EXAMINATIONS (DIBAR)',0,1,'C');
-    $pdf->Cell(0,5,'',0,1,'C');
-    $pdf->Ln(10);
-    $pdf->SetFont("Arial", '', 12);
-    $pdf->Line(58,$pdf->getY() + 5,115,$pdf->getY() + 5);
-    $pdf->Cell(35,5,'Report for the month of : '.$month,0,0,'L');
-    $pdf->Ln(6);
-    $pdf->SetFont("Arial", 'B', 12);
-    $pdf->Cell(330,7,'INDIVIDUAL INFORMATION',1,0,'C');
-    $pdf->Ln();
-    $pdf->SetFont("Arial", '', 10);
-    $pdf->Cell(145,5,'NAME','LR',0,'C');
-    $pdf->Cell(15,5,'','LR',0,'C');
-    $pdf->Cell(25,5,'','LR',0,'C');
-    $pdf->Cell(25,5,'','LR',0,'C');
-    $pdf->Cell(30,5,'','LR',0,'C');
-    $pdf->Cell(35,5,'','LR',0,'C');
-    $pdf->Cell(35,5,'','LR',0,'C');
-    $pdf->Cell(20,5,'','LR',0,'C');
-    $pdf->Ln();
-    $pdf->SetFont("Arial", '', 8);
-    $pdf->Cell(29,5,'LAST NAME','LTR',0,'C');
-    $pdf->Cell(29,5,'FIRST NAME','LTR',0,'C');
-    $pdf->Cell(29,5,'NAME','LTR',0,'C');
-    $pdf->Cell(29,5,'MIDDLE NAME','LTR',0,'C');
-    $pdf->Cell(29,5,'MAIDEN NAME','LTR',0,'C');
-    $pdf->Cell(15,5,'SEX','LR',0,'C');
-    $pdf->Cell(25,5,'DATE AND','LR',0,'C');
-    $pdf->Cell(25,5,'OCCUPATION','LR',0,'C');
-    $pdf->Cell(30,5,'POSITION','LR',0,'C');
-    $pdf->Cell(35,5,'AGENCY','LR',0,'C');
-    $pdf->Cell(35,5,'DATE & PLACE OF','LR',0,'C');
-    $pdf->Cell(20,5,'ELIGIBILITY /','LR',0,'C');
-    $pdf->Ln();
-    $pdf->SetFont("Arial", '', 8);
-    $pdf->Cell(29,5,'','LBR',0,'C');
-    $pdf->Cell(29,5,'','LBR',0,'C');
-    $pdf->Cell(29,5,'EXTENSION','LBR',0,'C');
-    $pdf->Cell(29,5,'','LBR',0,'C');
-    $pdf->Cell(29,5,'','LBR',0,'C');
-    $pdf->Cell(15,5,'','LBR',0,'C');
-    $pdf->Cell(25,5,'PLACE OF BIRTH','LBR',0,'C');
-    $pdf->Cell(25,5,'CATEGORY','LBR',0,'C');
-    $pdf->Cell(30,5,'','LBR',0,'C');
-    $pdf->Cell(35,5,'','LBR',0,'C');
-    $pdf->Cell(35,5,'EXAM','LBR',0,'C');
-    $pdf->Cell(20,5,'RATING','LBR',0,'C');
-    $pdf->Ln();
+    $pdf->AliasNbPages();
+    $pdf->SetMargins(7, 7, 7);
+    $pdf->SetAutoPageBreak(false);
+    $pdf->SetLineWidth(0.2);
+    $pdf->footerBool = false;
 
-    $pdf->SetWidths(array(29,29,29,29,29,15,25,25,30,35,35,20));
-    $pdf->SetAligns(array('L','L','L','L','L','L','L','L','L','L','L','C'));
+    $personalWidths = array(30.7, 31.6, 16.8, 20.4, 20.7, 9.5, 20.7, 19.6, 23.8, 32.4, 23.5, 15.8);
+    $decisionWidths = array(29.4, 39.6, 33.9, 50.2, 37.6, 37.1, 37.7);
+    $personalWidth = array_sum($personalWidths);
+    $decisionWidth = array_sum($decisionWidths);
+    $tableX = 7;
 
-    if(!empty($tmpData)){
+    $toUpper = function($value) {
+      return strtoupper(is_scalar($value) ? (string)$value : '');
+    };
 
-      foreach ($tmpData as $key => $data){
+    $drawHeaderCell = function($x, $y, $width, $height, $text, $fontSize = 5, $style = '') use ($pdf) {
+      $pdf->Rect($x, $y, $width, $height);
+      $pdf->SetFont('Arial', $style, $fontSize);
+      $lineHeight = 2.1;
+      $lines = substr_count($text, "\n") + 1;
+      $textHeight = $lines * $lineHeight;
+      $pdf->SetXY($x, $y + max(0, ($height - $textHeight) / 2));
+      $pdf->MultiCell($width, $lineHeight, $text, 0, 'C');
+    };
 
-        $tmp = $data['Dibar'];
-
-        $employee = $data['Employee'];
-
-        $plantilla = $data['PlantillaPosition'];
-
-        $pdf->RowAppointment(array(
-
-          strtoupper($employee['lastName']),
-
-          strtoupper($employee['firstName']),
-
-          strtoupper($employee['extension']),
-
-          strtoupper($employee['middleName']),
-
-          strtoupper(@$employee['maidenName']),
-
-          strtoupper($employee['gender']),
-
-          strtoupper(fdate($employee['date_of_birth'],'m/d/Y').' - '.$employee['place_of_birth']),
-
-          strtoupper($tmp['category']),
-
-          strtoupper($plantilla['name']),
-
-          strtoupper($tmp['agency']),
-
-          strtoupper($tmp['date_of_examination']),
-
-          strtoupper($tmp['rating']),
-
-        ));
-
+    $drawRow = function($x, $y, $widths, $values, $minHeight, $lineHeight, $fontSize) use ($pdf) {
+      $pdf->SetFont('Arial', '', $fontSize);
+      $cells = array();
+      $lineCounts = array();
+      $maxLines = 1;
+      foreach ($widths as $index => $width) {
+        $value = isset($values[$index]) && is_scalar($values[$index]) ? (string)$values[$index] : '';
+        $cells[] = $value;
+        $lineCounts[] = $value === '' ? 1 : $pdf->NbLines($width, $value);
+        $maxLines = max($maxLines, $lineCounts[$index]);
       }
 
-    }else{
+      $height = max($minHeight, $maxLines * $lineHeight + 0.4);
+      $cellX = $x;
+      foreach ($widths as $index => $width) {
+        $pdf->Rect($cellX, $y, $width, $height);
+        if ($cells[$index] !== '') {
+          $textHeight = $lineCounts[$index] * $lineHeight;
+          $pdf->SetXY($cellX, $y + max(0, ($height - $textHeight) / 2));
+          $pdf->MultiCell($width, $lineHeight, $cells[$index], 0, 'C');
+        }
+        $cellX += $width;
+      }
+      $pdf->SetXY($x, $y + $height);
+      return $height;
+    };
 
-      $pdf->Cell(330,5,'No data available.',1,1,'C');
+    $getPersonalValues = function($row) use ($toUpper) {
+      $dibar = isset($row['Dibar']) ? $row['Dibar'] : array();
+      $employee = isset($row['Employee']) ? $row['Employee'] : array();
+      $position = isset($row['PlantillaPosition']) ? $row['PlantillaPosition'] : array();
+      $birthDate = !empty($employee['date_of_birth']) ? fdate($employee['date_of_birth'], 'm/d/Y') : '';
+      $birthPlace = isset($employee['place_of_birth']) ? $employee['place_of_birth'] : '';
+      $birth = trim($birthDate . ($birthDate !== '' && $birthPlace !== '' ? ' - ' : '') . $birthPlace);
 
+      return array(
+        $toUpper(isset($employee['lastName']) ? $employee['lastName'] : ''),
+        $toUpper(isset($employee['firstName']) ? $employee['firstName'] : ''),
+        $toUpper(isset($employee['extension']) ? $employee['extension'] : ''),
+        $toUpper(isset($employee['middleName']) ? $employee['middleName'] : ''),
+        $toUpper(isset($employee['maidenName']) ? $employee['maidenName'] : ''),
+        $toUpper(isset($employee['gender']) ? $employee['gender'] : ''),
+        $toUpper($birth),
+        $toUpper(isset($dibar['category']) ? $dibar['category'] : ''),
+        $toUpper(isset($position['name']) ? $position['name'] : ''),
+        $toUpper(isset($dibar['agency']) ? $dibar['agency'] : ''),
+        $toUpper(isset($dibar['date_of_examination']) ? $dibar['date_of_examination'] : ''),
+        $toUpper(isset($dibar['rating']) ? $dibar['rating'] : '')
+      );
+    };
+
+    $measureRow = function($widths, $values, $minHeight, $lineHeight, $fontSize) use ($pdf) {
+      $pdf->SetFont('Arial', '', $fontSize);
+      $maxLines = 1;
+      foreach ($widths as $index => $width) {
+        $value = isset($values[$index]) && is_scalar($values[$index]) ? (string)$values[$index] : '';
+        if ($value !== '') {
+          $maxLines = max($maxLines, $pdf->NbLines($width, $value));
+        }
+      }
+
+      return max($minHeight, $maxLines * $lineHeight + 0.4);
+    };
+
+    $personalRowY = 59.8;
+    $personalPageHeight = 155 - $personalRowY;
+    $personalChunks = array();
+    $personalChunk = array();
+    $personalChunkHeight = 0;
+    foreach ($personalData as $row) {
+      $values = $getPersonalValues($row);
+      $height = $measureRow($personalWidths, $values, 5.1, 1.9, 5);
+      if (!empty($personalChunk) && $personalChunkHeight + $height > $personalPageHeight) {
+        $personalChunks[] = $personalChunk;
+        $personalChunk = array();
+        $personalChunkHeight = 0;
+      }
+      $personalChunk[] = array('values' => $values);
+      $personalChunkHeight += $height;
+    }
+    if (!empty($personalChunk)) {
+      $personalChunks[] = $personalChunk;
+    }
+    if (empty($personalChunks)) {
+      $personalChunks = array(array());
     }
 
-    $pdf->output();
+    $getDecisionValues = function($row) use ($toUpper) {
+      $decision = isset($row['DibarDecision']) ? $row['DibarDecision'] : array();
+      return array(
+        $toUpper(isset($decision['document']) ? $decision['document'] : ''),
+        $toUpper(isset($decision['signatory']) ? $decision['signatory'] : ''),
+        $toUpper(isset($decision['position']) ? $decision['position'] : ''),
+        $toUpper(isset($decision['agency']) ? $decision['agency'] : ''),
+        $toUpper(isset($decision['offense']) ? $decision['offense'] : ''),
+        $toUpper(isset($decision['penalty']) ? $decision['penalty'] : ''),
+        $toUpper(isset($decision['remarks']) ? $decision['remarks'] : '')
+      );
+    };
+
+    $decisionPageHeight = 126.5 - 30;
+    $decisionChunks = array();
+    $decisionChunk = array();
+    $decisionChunkHeight = 0;
+    foreach ($decisionData as $row) {
+      $values = $getDecisionValues($row);
+      $height = $measureRow($decisionWidths, $values, 5.55, 1.9, 5.1);
+      if (!empty($decisionChunk) && $decisionChunkHeight + $height > $decisionPageHeight) {
+        $decisionChunks[] = $decisionChunk;
+        $decisionChunk = array();
+        $decisionChunkHeight = 0;
+      }
+      $decisionChunk[] = array('values' => $values);
+      $decisionChunkHeight += $height;
+    }
+    if (!empty($decisionChunk)) {
+      $decisionChunks[] = $decisionChunk;
+    }
+    if (empty($decisionChunks)) {
+      $decisionChunks = array(array());
+    }
+
+    foreach ($personalChunks as $chunk) {
+      $pdf->AddPage('L', 'Letter', 0);
+      $pdf->SetFont('Arial', 'B', 6.5);
+      $pdf->Text($tableX, 15, 'CS Form No. 8');
+      $pdf->SetFont('Arial', 'I', 6.5);
+      $pdf->Text($tableX, 18, 'Revised 2017');
+      $pdf->Image(WWW_ROOT . 'assets' . DS . 'img' . DS . 'quezonlogo.png', 130.4, 5.5, 18, 13);
+
+      $pdf->SetFont('Arial', 'B', 9);
+      $pdf->SetXY($tableX, 21);
+      $pdf->Cell($personalWidth, 4, 'REPORT ON DATABASE OF INDIVIDUALS BARRED FROM ENTERING THE SERVICE', 0, 1, 'C');
+      $pdf->SetX($tableX);
+      $pdf->Cell($personalWidth, 4, 'AND TAKING THE CIVIL SERVICE EXAMINATIONS (DIBAR)', 0, 1, 'C');
+
+      $pdf->SetFont('Arial', '', 6.5);
+      $pdf->SetXY($tableX, 32.5);
+      $pdf->Cell(34, 3.5, 'Report for the Month of:', 0, 0, 'L');
+      $pdf->Line(42, 36, 82, 36);
+      $pdf->SetXY(42, 32);
+      $pdf->Cell(40, 3.5, $month, 0, 0, 'C');
+
+      $pdf->SetFont('Arial', 'B', 7);
+      $pdf->SetXY($tableX, 39.5);
+      $pdf->Cell($personalWidth, 6.3, 'INDIVIDUAL INFORMATION', 1, 1, 'C');
+      $headerY = $pdf->GetY();
+      $nameWidth = array_sum(array_slice($personalWidths, 0, 5));
+      $nameGroupHeight = 5.3;
+      $columnHeaderHeight = 8.7;
+      $pdf->Rect($tableX, $headerY, $nameWidth, $nameGroupHeight);
+      $pdf->SetFont('Arial', 'B', 5.5);
+      $pdf->SetXY($tableX, $headerY);
+      $pdf->Cell($nameWidth, $nameGroupHeight, 'NAME', 0, 0, 'C');
+
+      $headers = array(
+        'SEX',
+        "DATE AND\nPLACE OF BIRTH",
+        "OCCUPATION\nCATEGORY",
+        'POSITION',
+        'AGENCY',
+        "DATE & PLACE OF\nEXAM",
+        "ELIGIBILITY /\nRATING"
+      );
+      $headerX = $tableX + $nameWidth;
+      for ($index = 5; $index < count($personalWidths); $index++) {
+        $drawHeaderCell($headerX, $headerY, $personalWidths[$index], $nameGroupHeight + $columnHeaderHeight, $headers[$index - 5], 5);
+        $headerX += $personalWidths[$index];
+      }
+
+      $nameHeaders = array('LAST NAME', 'FIRST NAME', "NAME\nEXTENSION", 'MIDDLE NAME', 'MAIDEN NAME');
+      $headerX = $tableX;
+      foreach ($nameHeaders as $index => $label) {
+        $drawHeaderCell($headerX, $headerY + $nameGroupHeight, $personalWidths[$index], $columnHeaderHeight, $label, 5);
+        $headerX += $personalWidths[$index];
+      }
+
+      $rowY = $headerY + $nameGroupHeight + $columnHeaderHeight;
+      foreach ($chunk as $personalRow) {
+        $rowY += $drawRow($tableX, $rowY, $personalWidths, $personalRow['values'], 5.1, 1.9, 5);
+      }
+
+      while ($rowY + 5.1 <= 155) {
+        $rowY += $drawRow($tableX, $rowY, $personalWidths, array(), 5.1, 1.6, 5);
+      }
+
+      $pdf->SetFont('Arial', 'BI', 8);
+      $pdf->SetXY($tableX, -15);
+      $pdf->Cell($personalWidth, 4, 'Page ' . $pdf->PageNo() . ' of {nb}', 0, 0, 'R');
+    }
+
+    foreach ($decisionChunks as $chunk) {
+      $pdf->AddPage('L', 'Letter', 0);
+      $pdf->SetFont('Arial', 'B', 7.5);
+      $pdf->SetXY($tableX, 15);
+      $pdf->Cell($decisionWidth, 5.5, 'DECISION INFORMATION*', 1, 1, 'C');
+
+      $decisionHeaders = array(
+        "DOCUMENT TYPE/\nNO./DATE",
+        'SIGNATORY',
+        'POSITION',
+        'AGENCY',
+        'OFFENSE',
+        'PENALTY',
+        'REMARKS'
+      );
+      $headerY = $pdf->GetY();
+      $headerX = $tableX;
+      foreach ($decisionHeaders as $index => $label) {
+        $drawHeaderCell($headerX, $headerY, $decisionWidths[$index], 9.5, $label, 5);
+        $headerX += $decisionWidths[$index];
+      }
+
+      $rowY = $headerY + 9.5;
+      foreach ($chunk as $decisionRow) {
+        $rowY += $drawRow($tableX, $rowY, $decisionWidths, $decisionRow['values'], 5.55, 1.9, 5.1);
+      }
+
+      while ($rowY + 5.55 <= 126.5) {
+        $rowY += $drawRow($tableX, $rowY, $decisionWidths, array(), 5.55, 1.75, 5.1);
+      }
+
+      $noteY = max(128, $rowY + 1.5);
+      $pdf->SetXY($tableX, $noteY);
+      $pdf->SetFont('Arial', 'BIU', 6);
+      $label = '*DECISION INFORMATION';
+      $pdf->Cell($pdf->GetStringWidth($label) + 0.5, 4, $label, 0, 0, 'L');
+      $pdf->SetFont('Arial', 'I', 6);
+      $pdf->Cell($decisionWidth - $pdf->GetStringWidth($label), 4, ' - Decision/Resolution/Order issued to bar certain individuals from entering government service and taking civil service examinations', 0, 1, 'L');
+
+      $certificateY = max(140, $noteY + 10);
+      $pdf->SetFont('Arial', '', 7);
+      $pdf->SetXY($tableX, $certificateY);
+      $pdf->Cell($decisionWidth, 4, 'I hereby certify that the Decisions/Resolutions/Orders enumerated are executory.', 0, 1, 'C');
+
+      $signatureY = $certificateY + 10;
+      $lineY = $signatureY + 4;
+      $pdf->SetFont('Arial', '', 6.5);
+      $pdf->SetXY(20, $signatureY);
+      $pdf->Cell(45, 3, 'Prepared by:', 0, 0, 'L');
+      $pdf->SetXY(137, $signatureY);
+      $pdf->Cell(55, 3, 'Certified Correct:', 0, 0, 'L');
+      $pdf->Line(37, $lineY, 110, $lineY);
+      $pdf->Line(160, $lineY, 234, $lineY);
+
+      $pdf->SetFont('Arial', '', 6.5);
+      $pdf->SetXY(25, $lineY + 0.5);
+      $pdf->Cell(97, 3, 'Chief/Head of Division', 0, 1, 'C');
+      $pdf->SetFont('Arial', '', 5.2);
+      $pdf->SetX(25);
+      $pdf->Cell(97, 2.5, '(Signature over Printed Name)', 0, 1, 'C');
+      $pdf->SetFont('Arial', '', 6.5);
+      $pdf->SetXY(148, $lineY + 0.5);
+      $pdf->Cell(97, 3, 'Director IV/Head of Department or Office', 0, 1, 'C');
+      $pdf->SetFont('Arial', '', 5.2);
+      $pdf->SetX(148);
+      $pdf->Cell(97, 2.5, '(Signature over Printed Name)', 0, 1, 'C');
+
+      $dateY = $lineY + 16;
+      $pdf->SetFont('Arial', '', 6.5);
+      $pdf->SetXY(30, $dateY);
+      $pdf->Cell(9, 3, 'Date:', 0, 0, 'L');
+      $pdf->Line(39, $dateY + 2.5, 110, $dateY + 2.5);
+      $pdf->SetXY(145, $dateY);
+      $pdf->Cell(9, 3, 'Date:', 0, 0, 'L');
+      $pdf->Line(154, $dateY + 2.5, 234, $dateY + 2.5);
+
+      $pdf->SetFont('Arial', 'BI', 8);
+      $pdf->SetXY($tableX, -15);
+      $pdf->Cell($personalWidth, 4, 'Page ' . $pdf->PageNo() . ' of {nb}', 0, 0, 'R');
+    }
+
+    $pdf->Output();
     exit();
 
   }
@@ -51149,20 +51345,25 @@ public function employment_clearance_view($id = null) {
     
 
     // Prepare data
-    $honorific = (!is_null(@$data['Employee']['gender']) ? 
-                  (@$data['Employee']['gender'] == 'male' ? 'Mr.' : 'Mrs.') : '');
-    $fullName = @$honorific . ' ' . strtoupper(@$data['Employee']['proper_name1']);
-    $gsisNumber = @$data['Employee']['gsis_number'];
-    $position = @$data['EmploymentClearance']['position'];
-    $office = @$data['Employee']['PlantillaOffice']['name'];
-    $salaryGrade = @$data['Employee']['salary_grade'];
-    $date_today2 = date('jS \d\a\y \o\f F');
-    $salary = number_format(@$data['Employee']['PlantillaPersonnel']['authorized'], 2);
-    $dateHired = date('F d, Y', strtotime(@$data['Employee']['dateHired']));
-    $yearsOfService = @$data['EmploymentClearance']['years_of_service'];
-    
-    $gender = $data['Employee']['gender'] == 'male' ? 'Mr. ' : 'Ms. ';
-    $gender1 = $data['Employee']['gender'] == 'male' ? 'He' : 'She';
+    $employee = isset($data['Employee']) && is_array($data['Employee']) ? $data['Employee'] : array();
+    $clearance = isset($data['EmploymentClearance']) && is_array($data['EmploymentClearance'])
+      ? $data['EmploymentClearance']
+      : array();
+    $signatoryEmployee = isset($signatory['Employee']) && is_array($signatory['Employee'])
+      ? $signatory['Employee']
+      : array();
+    $employeeGender = isset($employee['gender']) ? $employee['gender'] : '';
+    $honorific = $employeeGender === 'male' ? 'Mr.' : ($employeeGender === 'female' ? 'Mrs.' : '');
+    $employeeName = isset($employee['proper_name1']) ? (string)$employee['proper_name1'] : '';
+    $fullName = trim($honorific . ' ' . strtoupper($employeeName));
+    $position = isset($clearance['position']) ? $clearance['position'] : '';
+    $office = isset($employee['PlantillaOffice']['name']) ? $employee['PlantillaOffice']['name'] : '';
+    $dateHiredTimestamp = !empty($employee['dateHired']) ? strtotime($employee['dateHired']) : false;
+    $dateHired = $dateHiredTimestamp !== false ? date('F d, Y', $dateHiredTimestamp) : '';
+    $yearsOfService = isset($clearance['years_of_service']) ? $clearance['years_of_service'] : '';
+    $gender = $employeeGender == 'male' ? 'Mr. ' : 'Ms. ';
+    $gender1 = $employeeGender == 'male' ? 'He' : 'She';
+    $employeeLastName = isset($employee['lastName']) ? $employee['lastName'] : '';
 
     // Paragraph 1
     $pdf->SetFont("Times", '', 12);
@@ -51191,7 +51392,7 @@ public function employment_clearance_view($id = null) {
     $pdf->Ln(8);
     $pdf->SetX(40);
     $pdf->SetFont("Times", '', 12);
-    $pdf->Write(6, 'a) '. $gender . $data['Employee']['lastName'] . ' rendered ' . $yearsOfService . ' of Government Service;' );
+    $pdf->Write(6, 'a) '. $gender . $employeeLastName . ' rendered ' . $yearsOfService . ' of Government Service;' );
     $pdf->Ln();
     $pdf->SetX(40);
     $pdf->SetFont("Times", '', 12);
@@ -51230,12 +51431,18 @@ public function employment_clearance_view($id = null) {
     
     // Signatory
     $pdf->SetFont("Times", 'B', 12);
-    $pdf->Cell(0, 6, strtoupper(@$signatory['Employee']['firstName'] . ' ' . 
-               substr(@$signatory['Employee']['middleName'], 0, 1) . '. ' . 
-               @$signatory['Employee']['lastName']), 0, 1, 'R');
+    $signatoryFirstName = isset($signatoryEmployee['firstName']) ? $signatoryEmployee['firstName'] : '';
+    $signatoryMiddleName = isset($signatoryEmployee['middleName']) ? (string)$signatoryEmployee['middleName'] : '';
+    $signatoryLastName = isset($signatoryEmployee['lastName']) ? $signatoryEmployee['lastName'] : '';
+    $signatoryMiddleInitial = $signatoryMiddleName !== '' ? substr($signatoryMiddleName, 0, 1) . '. ' : '';
+    $signatoryName = trim($signatoryFirstName . ' ' . $signatoryMiddleInitial . $signatoryLastName);
+    $pdf->Cell(0, 6, strtoupper($signatoryName), 0, 1, 'R');
     
     $pdf->SetFont("Times", 'I', 11);
-    $pdf->Cell(0, 5, @$signatory['Employee']['PlantillaPosition']['name'], 0, 1, 'R');
+    $signatoryPosition = isset($signatoryEmployee['PlantillaPosition']['name'])
+      ? $signatoryEmployee['PlantillaPosition']['name']
+      : '';
+    $pdf->Cell(0, 5, $signatoryPosition, 0, 1, 'R');
     
     $pdf->Output();
     exit();
